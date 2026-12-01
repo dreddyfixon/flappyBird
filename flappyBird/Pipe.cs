@@ -19,5 +19,11 @@ namespace flappyBird
             this.headTexture = headTexture;
             this.speed = speed;
         }
+
+        public void Update(float deltaTime)
+        {
+
+        }
+
     }
 }
