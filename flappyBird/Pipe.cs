@@ -19,7 +19,6 @@ namespace flappyBird
         float gap; // Space between 
         int topHeight; // height of the top of the gap;
         SpriteEffects spriteEffect;
-        float rotation;
         GraphicsDeviceManager _graphics;
         
         public Pipe(Texture2D spriteMap, float speed, GraphicsDeviceManager _graphics, int topHeight, float gap)
@@ -61,7 +60,6 @@ namespace flappyBird
             for (int i = 0; i < bodysNeeded; i++)
             {
                 batch.Draw(texture, new Vector2(position.X - 64, position.Y + gap + 64 + (i * 64)), bodySource, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.FlipHorizontally, 0f);
-
             }
         }
 
