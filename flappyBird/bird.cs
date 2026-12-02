@@ -5,16 +5,25 @@ using Microsoft.Xna.Framework.Input;
 
 internal class Bird
 {
-    Texture2D texture;
-    Vector2 position;
-    float speed;
-    float gravity;
+    private Texture2D _sheet;
+    private Vector2 _position;
+    private float _velocityY;
+    private const float Gravity = 0.5f;
+    private const float FlapSpeed = -8f;
 
-    public Bird(Texture2D texture, Vector2 position, float speed, float gravity)
+    private int _frame;
+    private float _frameTimer;
+    private float _rotation;
+
+    public void Flap()
     {
-        this.texture = texture;
-        this.position = position;
-        this.speed = speed;
-        this.gravity = gravity;
+        _velocityY = FlapSpeed;
     }
+
+    public void Update(float deltaTime)
+    {
+        _velocityY += Gravity;
+        _position.Y += _velocityY;
+    }
+
 }
