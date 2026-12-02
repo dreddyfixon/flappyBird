@@ -13,6 +13,7 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin pipeSheet.png
 #begin bird.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -24,5 +25,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
+/build:pipeSheet.png
 /build:bird.png
 

@@ -1,23 +1,70 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
 
 namespace flappyBird
 {
     internal class Pipe
     {
-        Texture2D bodyTexture;
-        Texture2D headTexture;
+        Texture2D texture;
+        Rectangle headSource;
+        Rectangle bodySource;
+        Vector2 position;
         float speed;
         float gap; // Space between 
-        int smallestGap; 
-        float gapDecrease; // how fast gap decreases over time
+        int topHeight; // height of the top of the gap;
+        SpriteEffects spriteEffect;
+        float rotation;
+        GraphicsDeviceManager _graphics;
 
-        public Pipe(Texture2D bodyTexture, Texture2D headTexture, float speed)
+        public Pipe(Texture2D spriteMap, float speed, GraphicsDeviceManager _graphics, int topHeight, float gap)
         {
-            this.bodyTexture = bodyTexture;
-            this.headTexture = headTexture;
+            this.texture = spriteMap;
             this.speed = speed;
+            headSource = new Rectangle(0, 0, 32, 32);
+            bodySource = new Rectangle(32, 0, 32, 32);
+            position.X = _graphics.PreferredBackBufferWidth + 64;
+            position.Y = topHeight;
+            this.topHeight = topHeight;
+            this.gap = gap;
+            this._graphics = _graphics;
         }
+
+        public void Update(float deltaTime)
+        {
+            position.X -= speed * deltaTime;
+        }
+
+        public void Draw(SpriteBatch batch)
+        {
+            // Draw top head
+            batch.Draw(texture, new Vector2(position.X, position.Y), headSource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, spriteEffect, 0f);
+
+            // Draw top body
+            int bodysNeeded;
+            bodysNeeded = (int)(topHeight / 32);
+            for (int i = 0; i < bodysNeeded; i++)
+            {
+                batch.Draw(texture, new Vector2(position.X, position.Y - (i * 32) - 64 ), bodySource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, spriteEffect, 0f);
+
+            }
+
+            // Draw bottom head
+            batch.Draw(texture, new Vector2(position.X - 64, position.Y + gap), headSource, Color.White, 0f, Vector2.Zero, 2f, spriteEffect, 0f);
+
+            // Draw bottom body
+            bodysNeeded = (int)((_graphics.PreferredBackBufferHeight - (position.Y + gap + 32)) / 32);
+            for (int i = 0; i < bodysNeeded; i++)
+            {
+                batch.Draw(texture, new Vector2(position.X - 64, position.Y + gap + 64 + (i * 64)), bodySource, Color.White, 0f, Vector2.Zero, 2f, spriteEffect, 0f);
+
+            }
+        }
+
     }
 }
