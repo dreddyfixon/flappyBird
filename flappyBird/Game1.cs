@@ -70,4 +70,5 @@ namespace flappyBird
             base.Draw(gameTime);
         }
     }
+    
 }

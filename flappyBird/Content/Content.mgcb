@@ -3,7 +3,7 @@
 
 /outputDir:bin/$(Platform)
 /intermediateDir:obj/$(Platform)
-/platform:Windows
+/platform:DesktopGL
 /config:
 /profile:Reach
 /compress:False
@@ -14,6 +14,7 @@
 #---------------------------------- Content ---------------------------------#
 
 #begin pipeSheet.png
+#begin bird.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -25,4 +26,5 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:pipeSheet.png
+/build:bird.png
 
