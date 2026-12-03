@@ -11,7 +11,7 @@ internal class Bird
     private Texture2D _sheet;
     private Vector2 _position;
     private float _velocityY;
-    private const float Gravity = 0.5f;
+    private const float Gravity = 980f;
     private const float FlapSpeed = -8f;
 
     private int _frame;
