@@ -17,6 +17,8 @@ namespace flappyBird
         float speed = 50f;
         int topHeight;
         float gap;
+        float timeSinceLastPipe = 50;
+
         bool pipeSpawning = false;
 
         public PipeManager(GraphicsDeviceManager graphics, Texture2D texture)
