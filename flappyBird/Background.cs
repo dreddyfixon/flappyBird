@@ -1,0 +1,61 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework.Content;
+
+namespace flappyBird;
+
+internal class Background
+{
+    private Texture2D _sky;
+    private Texture2D _hills;
+    private Texture2D _clouds;
+    private Texture2D _bushes;
+    private float _skyX;
+    private float _hillsX;
+    private float _bushesX;
+    private float _cloudsX;
+    private const float SkyFactor = 0.1f ;
+    private const float HillsFactor = 0.5f;
+    private const float CloudsFactor = 0.25f;
+    private const float BushesFactor = 0.6f;
+
+    public Background()
+    {
+    }
+    public Background(Texture2D Hills, Texture2D Clouds, Texture2D Sky, Texture2D Bushes )
+    {
+        _hills = Hills;
+        _sky = Sky;
+        _clouds = Clouds;
+        _bushes = Bushes;
+    }
+
+    public void Update(float dt )
+    {
+        _skyX -=  Settings.ScrollSpeed * SkyFactor *  dt;
+        _bushesX -= Settings.ScrollSpeed * BushesFactor *  dt;
+        _cloudsX -= Settings.ScrollSpeed * CloudsFactor *  dt;
+        _hillsX -= Settings.ScrollSpeed * HillsFactor *  dt;
+    }
+
+    public void LoadContent(ContentManager content)
+    {
+        _sky = content.Load<Texture2D>("sky");
+        _hills = content.Load<Texture2D>("hills");
+        _bushes = content.Load<Texture2D>("bushes");
+        _clouds =  content.Load<Texture2D>("clouds");
+        
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        spriteBatch.Draw(_sky, new Rectangle((int)_skyX, 0, _sky.Width, _sky.Height), Color.White);
+        spriteBatch.Draw(_hills, new Rectangle(int), 0, _hills.Width, _hills.Height), Color.White);
+        spriteBatch.Draw(_bushes, new Rectangle((int)_,0, _bushes.Width, _bushes.Height), Color.White);
+        spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
+    }
+    
+}
