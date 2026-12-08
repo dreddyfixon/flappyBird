@@ -85,14 +85,12 @@ namespace flappyBird
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            _spriteBatch.Begin();
-            _bird.Draw(_spriteBatch);
-            _spriteBatch.End();
-
             // TODO: Add your drawing code here
-            _spriteBatch.Begin();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             background.Draw(_spriteBatch);
+            pipeManager.Draw(_spriteBatch);
             scoreManager.Draw(_spriteBatch);
+            _bird.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
