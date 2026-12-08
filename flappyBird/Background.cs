@@ -14,11 +14,13 @@ internal class Background
     private Texture2D _clouds;
     private Texture2D _bushes;
     private float _skyX;
-    private float hillsX;
+    private float _hillsX;
+    private float _bushesX;
+    private float _cloudsX;
     private const float SkyFactor = 0.1f ;
     private const float HillsFactor = 0.5f;
     private const float CloudsFactor = 0.25f;
-    private const float BushFactor = 0.6f;
+    private const float BushesFactor = 0.6f;
 
     public Background()
     {
@@ -34,6 +36,9 @@ internal class Background
     public void Update(float dt )
     {
         _skyX -=  Settings.ScrollSpeed * SkyFactor *  dt;
+        _bushesX -= Settings.ScrollSpeed * BushesFactor *  dt;
+        _cloudsX -= Settings.ScrollSpeed * CloudsFactor *  dt;
+        _hillsX -= Settings.ScrollSpeed * HillsFactor *  dt;
     }
 
     public void LoadContent(ContentManager content)
@@ -47,8 +52,10 @@ internal class Background
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        // i'll need to draw the bushes, sky, clouds and hills, hence i need a variable for their position.
-        //spriteBatch.Draw();
+        spriteBatch.Draw(_sky, new Rectangle(0, 0, _sky.Width, _sky.Height), Color.White);
+        spriteBatch.Draw(_hills, new Rectangle(0, 0, _hills.Width, _hills.Height), Color.White);
+        spriteBatch.Draw(_bushes, new Rectangle(0,0, _bushes.Width, _bushes.Height), Color.White);
+        spriteBatch.Draw(_clouds, new Rectangle(0, 0, _clouds.Width, _clouds.Height), Color.White);
     }
     
 }
