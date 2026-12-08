@@ -15,6 +15,9 @@ namespace flappyBird
         PipeManager pipeManager;
         float timeUntilNextPipe = 6;
         float timeSinceLastPipe = 0;
+        private ScoreManager scoreManager;
+        private Vector2 scorePosition;
+        private Background background;
 
         public Game1()
         {
@@ -33,6 +36,10 @@ namespace flappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
+            scoreManager = new ScoreManager(scorePosition, Content);
+            background = new Background();
+            background.LoadContent(Content);
             _birdTexture = Content.Load<Texture2D>("bird");
             _bird = new Bird(_birdTexture, new Vector2(120, GraphicsDevice.Viewport.Height / 2f));
 
@@ -48,6 +55,9 @@ namespace flappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            background.Update(deltaTime);
+            
+            // TODO: Add your update logic here
             KeyboardState keyboardState = Keyboard.GetState();
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
@@ -80,8 +90,9 @@ namespace flappyBird
             _spriteBatch.End();
 
             // TODO: Add your drawing code here
-            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            pipeManager.Draw(_spriteBatch);
+            _spriteBatch.Begin();
+            background.Draw(_spriteBatch);
+            scoreManager.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
