@@ -26,7 +26,6 @@ internal class ScoreManager
         return _score;
     }
     
-    
     public void AddScore()
     { _score++;}
     
