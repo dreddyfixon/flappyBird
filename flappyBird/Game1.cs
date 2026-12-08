@@ -22,10 +22,12 @@ namespace flappyBird
 
             base.Initialize();
         }
-
+        private Texture2D _birdTexture;
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _birdTexture = Content.Load<Texture2D>("bird");
+
 
             // TODO: use this.Content to load your game content here
         }
