@@ -1,9 +1,10 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework.Content;
+using System.Reflection.Metadata;
 
 namespace flappyBird;
 
@@ -43,19 +44,21 @@ internal class Background
 
     public void LoadContent(ContentManager content)
     {
-        _sky = content.Load<Texture2D>("sky");
-        _hills = content.Load<Texture2D>("hills");
-        _bushes = content.Load<Texture2D>("bushes");
-        _clouds =  content.Load<Texture2D>("clouds");
-        
+        content.RootDirectory = "Content";
+
+        //_sky = content.Load<Texture2D>("sky");
+        //_hills = content.Load<Texture2D>("hills");
+        //_bushes = content.Load<Texture2D>("bushes");
+        //_clouds =  content.Load<Texture2D>("clouds");
+
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_sky, new Rectangle((int)_skyX, 0, _sky.Width, _sky.Height), Color.White);
-        spriteBatch.Draw(_hills, new Rectangle(int), 0, _hills.Width, _hills.Height), Color.White);
-        spriteBatch.Draw(_bushes, new Rectangle((int)_,0, _bushes.Width, _bushes.Height), Color.White);
-        spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
+        //spriteBatch.Draw(_sky, new Rectangle((int)_skyX, 0, _sky.Width, _sky.Height), Color.White);
+        //spriteBatch.Draw(_hills, new Rectangle((int)_hillsX, 0, _hills.Width, _hills.Height), Color.White);
+        //spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,0, _bushes.Width, _bushes.Height), Color.White);
+        //spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
     }
     
 }
