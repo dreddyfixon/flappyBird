@@ -16,9 +16,9 @@ internal class Bird
     private readonly Vector2 _frameSize;
     private Vector2 _position;
     private float _velocityY;
-    private const float Gravity = 0.5f;
-    private const float FlapSpeed = -8f;
-    private const float IdleVelocityThreshold = 0.5f;
+    private const float Gravity = 1800f;
+    private const float FlapSpeed = -480f;
+    private const float IdleVelocityThreshold = 30f;
 
     private Animation _animation = Animation.Idle;
     private bool _isDead;
@@ -43,10 +43,10 @@ internal class Bird
         _isDead = true;
     }
 
-    public void Update()
+    public void Update(float deltaTime)
     {
-        _velocityY += Gravity;
-        _position.Y += _velocityY;
+        _position.Y += _velocityY * deltaTime;
+        _velocityY += Gravity * deltaTime;
 
         if (_isDead)
         {

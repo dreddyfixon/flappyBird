@@ -46,7 +46,7 @@ namespace flappyBird
             }
             _previousKeyboardState = keyboardState;
 
-            _bird.Update();
+            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
             base.Update(gameTime);
         }
