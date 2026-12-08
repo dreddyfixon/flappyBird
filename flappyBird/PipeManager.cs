@@ -14,7 +14,7 @@ namespace flappyBird
         Random rand = new Random();
         Texture2D texture;
         GraphicsDeviceManager _graphics;
-        float speed = 50f;
+        float speed = 150f;
         int topHeight;
         float gap;
         float timeSinceLastPipe = 50;
@@ -40,8 +40,9 @@ namespace flappyBird
 
         public void SpawnPipe()
         {
-            topHeight = rand.Next(64, _graphics.PreferredBackBufferHeight - 132);
-            gap = rand.Next(64, 150);
+            gap = rand.Next(120, 180);
+            topHeight = rand.Next(64, _graphics.PreferredBackBufferHeight - (int)gap);
+            
             Pipe pipe = new Pipe(texture, speed, _graphics, topHeight, gap);
             pipes.Add(pipe);
         }

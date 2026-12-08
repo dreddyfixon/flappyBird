@@ -8,10 +8,16 @@ namespace flappyBird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private Bird _bird;
+        private KeyboardState _previousKeyboardState;
+        private Texture2D _birdTexture;
         Texture2D pipeSpriteMap;
         PipeManager pipeManager;
         float timeUntilNextPipe = 6;
         float timeSinceLastPipe = 0;
+        private ScoreManager scoreManager;
+        private Vector2 scorePosition;
+        private Background background;
 
         public Game1()
         {
@@ -27,10 +33,16 @@ namespace flappyBird
 
             base.Initialize();
         }
-
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
+            scoreManager = new ScoreManager(scorePosition, Content);
+            background = new Background();
+            background.LoadContent(Content);
+            _birdTexture = Content.Load<Texture2D>("bird");
+            _bird = new Bird(_birdTexture, new Vector2(120, GraphicsDevice.Viewport.Height / 2f));
+
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             pipeManager.SpawnPipe();
@@ -43,7 +55,17 @@ namespace flappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            background.Update(deltaTime);
+            
             // TODO: Add your update logic here
+            KeyboardState keyboardState = Keyboard.GetState();
+            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+            {
+                _bird.Flap();
+            }
+            _previousKeyboardState = keyboardState;
+
+            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
             if (timeSinceLastPipe >= timeUntilNextPipe)
             {
@@ -65,7 +87,10 @@ namespace flappyBird
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            background.Draw(_spriteBatch);
             pipeManager.Draw(_spriteBatch);
+            scoreManager.Draw(_spriteBatch);
+            _bird.Draw(_spriteBatch);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
