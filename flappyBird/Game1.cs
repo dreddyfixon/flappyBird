@@ -8,6 +8,8 @@ namespace flappyBird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private ScoreManager scoreManager;
+        private Vector2 scorePosition;
 
         public Game1()
         {
@@ -26,7 +28,8 @@ namespace flappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
+            scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
+            scoreManager = new ScoreManager(scorePosition, Content);
             // TODO: use this.Content to load your game content here
         }
 
@@ -45,7 +48,9 @@ namespace flappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
-
+            _spriteBatch.Begin();
+            scoreManager.Draw(_spriteBatch);
+            _spriteBatch.End();
             base.Draw(gameTime);
         }
     }
