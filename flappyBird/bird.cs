@@ -1,40 +1,68 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using System;
-using System.Collections.Generic;
-
-
 
 internal class Bird
 {
-    private Texture2D _sheet;
+    private enum Animation
+    {
+        Idle,
+        Up,
+        Down,
+        Dead
+    }
+
+    private readonly Texture2D _sheet;
+    private readonly Vector2 _frameSize;
     private Vector2 _position;
     private float _velocityY;
-    private const float Gravity = 0.5f;
-    private const float FlapSpeed = -8f;
+    private const float Gravity = 1800f;
+    private const float FlapSpeed = -480f;
+    private const float IdleVelocityThreshold = 30f;
 
-    private int _frame;
-    private float _frameTimer;
-    private float _rotation;
+    private Animation _animation = Animation.Idle;
+    private bool _isDead;
+
+    public Bird(Texture2D sheet, Vector2 position)
+    {
+        _sheet = sheet;
+        _frameSize = new Vector2(sheet.Width / 2, sheet.Height / 2);
+        _position = position;
+    }
 
     public void Flap()
     {
-        _velocityY = FlapSpeed;
+        if (!_isDead)
+        {
+            _velocityY = FlapSpeed;
+        }
+    }
+
+    public void Die()
+    {
+        _isDead = true;
     }
 
     public void Update(float deltaTime)
     {
-        _velocityY += Gravity;
-        _position.Y += _velocityY;
+        _position.Y += _velocityY * deltaTime;
+        _velocityY += Gravity * deltaTime;
 
-        _rotation = MathHelper.Clamp(_velocityY / 10f, -1f, 1f);
-
-        _frameTimer += deltaTime;
-        if (_frameTimer >= 0.1f)
+        if (_isDead)
         {
-            _frame = (_frame + 1) % 3;
-            _frameTimer = 0f;   
+            _animation = Animation.Dead;
+        }
+        else if (_velocityY < -IdleVelocityThreshold)
+        {
+            _animation = Animation.Up;
+        }
+        else if (_velocityY > IdleVelocityThreshold)
+        {
+            _animation = Animation.Down;
+        }
+        else
+        {
+            _animation = Animation.Idle;
         }
     }
 
@@ -42,12 +70,30 @@ internal class Bird
     {
         get
         {
-            return new Rectangle((int)_position.X, (int)_position.Y, _sheet.Width / 3, _sheet.Height);
+            return new Rectangle(
+                (int)(_position.X - _frameSize.X / 2),
+                (int)(_position.Y - _frameSize.Y / 2),
+                (int)_frameSize.X,
+                (int)_frameSize.Y);
         }
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_sheet, _position, new Rectangle(_frame * (_sheet.Width / 3), 0, _sheet.Width / 3, _sheet.Height), Color.White, _rotation, new Vector2(_sheet.Width / 6, _sheet.Height / 2), 1f, SpriteEffects.None, 0f);
+        Point cell = _animation switch
+        {
+            Animation.Up => new Point(1, 0),
+            Animation.Down => new Point(0, 1),
+            Animation.Dead => new Point(1, 1),
+            _ => new Point(0, 0)
+        };
+        var source = new Rectangle(
+            (int)(cell.X * _frameSize.X),
+            (int)(cell.Y * _frameSize.Y),
+            (int)_frameSize.X,
+            (int)_frameSize.Y);
+
+        spriteBatch.Draw(_sheet, _position, source, Color.White, 0f,
+            _frameSize / 2f, 1f, SpriteEffects.None, 0f);
     }
 }
