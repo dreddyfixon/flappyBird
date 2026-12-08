@@ -14,6 +14,7 @@ namespace flappyBird
         float timeSinceLastPipe = 0;
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
+        private Background background;
 
         public Game1()
         {
@@ -33,7 +34,10 @@ namespace flappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
+            scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
+            scoreManager = new ScoreManager(scorePosition, Content);
+            background = new Background();
+            background.LoadContent(Content);
             // TODO: use this.Content to load your game content here
         }
 
@@ -43,6 +47,8 @@ namespace flappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            background.Update(deltaTime);
+            
             // TODO: Add your update logic here
 
             if (timeSinceLastPipe >= timeUntilNextPipe)
@@ -64,7 +70,10 @@ namespace flappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
-
+            _spriteBatch.Begin();
+            background.Draw(_spriteBatch);
+            scoreManager.Draw(_spriteBatch);
+            _spriteBatch.End();
             base.Draw(gameTime);
         }
     }
