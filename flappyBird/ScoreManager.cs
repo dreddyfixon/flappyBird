@@ -13,6 +13,7 @@ internal class ScoreManager
     private int _highest;
     private SpriteFont _font;
     private Vector2 _position = new Vector2(Settings.ScreenWidth, Settings.ScreenHeight);
+    
     private int LoadHighScore() // Loads the high score from a file
     {
         int _highest = 0;
@@ -39,7 +40,7 @@ internal class ScoreManager
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.DrawString(_font, $"Score {_score}", _position, Color.White);
+        spriteBatch.DrawString(_font, $"Score: {_score}", _position, Color.White);
 
     }
 
