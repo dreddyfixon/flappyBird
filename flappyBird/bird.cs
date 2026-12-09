@@ -1,3 +1,4 @@
+using flappyBird;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -13,6 +14,7 @@ internal class Bird
     }
 
     private readonly Texture2D _sheet;
+    PipeManager pipeManager;
     private readonly Vector2 _frameSize;
     private Vector2 _position;
     private float _velocityY;
@@ -21,13 +23,14 @@ internal class Bird
     private const float IdleVelocityThreshold = 30f;
 
     private Animation _animation = Animation.Idle;
-    private bool _isDead;
+    public bool _isDead;
 
-    public Bird(Texture2D sheet, Vector2 position)
+    public Bird(Texture2D sheet, Vector2 position, PipeManager pipeMan)
     {
         _sheet = sheet;
         _frameSize = new Vector2(sheet.Width / 2, sheet.Height / 2);
         _position = position;
+        this.pipeManager = pipeMan;
     }
 
     public void Flap()
@@ -63,6 +66,11 @@ internal class Bird
         else
         {
             _animation = Animation.Idle;
+        }
+
+        if (pipeManager.CheckCollision(this))
+        {
+            Die();
         }
     }
 

@@ -14,6 +14,8 @@ namespace flappyBird
         Texture2D texture;
         Rectangle headSource = new Rectangle(0, 0, 32, 32);
         Rectangle bodySource = new Rectangle(32, 0, 32, 32);
+        public Rectangle boundsTop;
+        public Rectangle boundsBottom;
         Vector2 position;
         float speed;
         float gap; // Space between 
@@ -36,7 +38,15 @@ namespace flappyBird
         public void Update(float deltaTime)
         {
             position.X -= speed * deltaTime;
-
+            boundsTop = new Rectangle(
+                (int)position.X - 64,
+                0,
+                64,
+                topHeight-4);
+            boundsBottom = new Rectangle((int)position.X - 64, 
+                (int)topHeight + (int)gap + 4, 
+                64, 
+                _graphics.PreferredBackBufferHeight-((int)topHeight + (int)gap));
         }
 
         public void Draw(SpriteBatch batch)
@@ -64,6 +74,8 @@ namespace flappyBird
 
             }
         }
+
+        
 
     }
 }
