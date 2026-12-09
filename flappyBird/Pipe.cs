@@ -17,7 +17,7 @@ namespace flappyBird
         public Rectangle boundsTop;
         public Rectangle boundsBottom;
         Vector2 position;
-        float speed;
+        public float speed;
         float gap; // Space between 
         int topHeight; // height of the top of the gap;
         SpriteEffects spriteEffect;

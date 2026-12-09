@@ -55,11 +55,18 @@ namespace flappyBird
             pipes.Add(pipe);
         }
 
-        public void Update(float deltaTime)
+        public void Update(float deltaTime, Bird bird)
         {
             foreach (Pipe pipe in pipes)
             {
                 pipe.Update(deltaTime);
+            }
+            if (bird._isDead)
+            {
+                foreach (Pipe pipe in pipes)
+                {
+                    pipe.speed = 0;
+                }
             }
         }
 

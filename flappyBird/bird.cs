@@ -38,12 +38,14 @@ internal class Bird
         if (!_isDead)
         {
             _velocityY = FlapSpeed;
+
         }
     }
 
     public void Die()
     {
         _isDead = true;
+        _animation = Animation.Dead;
     }
 
     public void Update(float deltaTime)
@@ -71,6 +73,10 @@ internal class Bird
         if (pipeManager.CheckCollision(this))
         {
             Die();
+        }
+        if (_isDead)
+        {
+            _velocityY = 0;
         }
     }
 
