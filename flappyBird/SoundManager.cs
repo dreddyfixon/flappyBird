@@ -16,7 +16,7 @@ public class SoundManager
     public void LoadContent(ContentManager content)
     {
         LoadSound(content, "flapping");
-        LoadSound(content, "Thud_sound");
+        LoadSound(content, "death");
     }
     public void LoadSound(ContentManager content, string soundName)
     {

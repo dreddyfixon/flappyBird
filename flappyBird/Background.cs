@@ -11,8 +11,11 @@ namespace flappyBird;
 internal class Background
 {
     private Texture2D _sky;
+    private Texture2D _sky1;
     private Texture2D _hills;
+    private Texture2D _hills1;
     private Texture2D _clouds;
+    private Texture2D _clouds1;
     private Texture2D _bushes;
     private float _skyX;
     private float _hillsX;
@@ -60,6 +63,9 @@ internal class Background
         _hills = content.Load<Texture2D>("hills");
         _bushes = content.Load<Texture2D>("bushes");
         _clouds =  content.Load<Texture2D>("clouds");
+        _sky1 = content.Load<Texture2D>("skycopy");
+        _hills1 = content.Load<Texture2D>("hillscopy");
+        _clouds1 = content.Load<Texture2D>("cloudscopy");
 
     }
 
@@ -69,6 +75,10 @@ internal class Background
         spriteBatch.Draw(_hills, new Rectangle((int)_hillsX, 0, _hills.Width, _hills.Height), Color.White);
         spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,0, _bushes.Width, _bushes.Height), Color.White);
         spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
+        spriteBatch.Draw(_sky1, new Rectangle (((int)_skyX+_sky.Width),0,  _sky.Width, _sky.Height ), Color.White);
+        spriteBatch.Draw(_hills1, new Rectangle(((int)_hillsX+_hills.Width), 0, _hills.Width, _hills.Height), Color.White);
+        spriteBatch.Draw(_clouds1, new Rectangle(((int)_cloudsX+_clouds.Width), 0, _clouds.Width, _clouds.Height), Color.White);
+
     }
     
 }
