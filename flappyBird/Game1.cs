@@ -25,7 +25,8 @@ namespace flappyBird
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            
+            _graphics.PreferredBackBufferHeight = 600;
+            _graphics.PreferredBackBufferWidth = 400;
         }
 
         protected override void Initialize()
@@ -36,6 +37,7 @@ namespace flappyBird
         }
         protected override void LoadContent()
         {
+            
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
             _spriteBatch = new SpriteBatch(GraphicsDevice);
