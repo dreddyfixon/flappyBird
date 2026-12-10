@@ -10,12 +10,14 @@ namespace flappyBird
         private SpriteBatch _spriteBatch;
         private Bird _bird;
         private KeyboardState _previousKeyboardState;
+        private Texture2D _pixel;
         private Texture2D _birdTexture;
         Texture2D pipeSpriteMap;
         PipeManager pipeManager;
         Sound sound;
         SoundManager soundManager;
         float timeUntilNextPipe = 6;
+        float timeUntilNextPipe = 2;
         float timeSinceLastPipe = 0;
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
@@ -26,7 +28,8 @@ namespace flappyBird
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
-            
+            _graphics.PreferredBackBufferHeight = 600;
+            _graphics.PreferredBackBufferWidth = 400;
         }
 
         protected override void Initialize()
@@ -37,16 +40,19 @@ namespace flappyBird
         }
         protected override void LoadContent()
         {
+            
+            _pixel = new Texture2D(GraphicsDevice, 1, 1);
+            _pixel.SetData(new[] { Color.White });
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
             scoreManager = new ScoreManager(scorePosition, Content);
             background = new Background();
             background.LoadContent(Content);
             _birdTexture = Content.Load<Texture2D>("bird");
-            _bird = new Bird(_birdTexture, new Vector2(120, GraphicsDevice.Viewport.Height / 2f));
-
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
+            _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
+
             pipeManager.SpawnPipe();
 
             soundManager = new SoundManager(); // initialised soud manager with content manager (David)
@@ -74,18 +80,21 @@ namespace flappyBird
             _previousKeyboardState = keyboardState;
 
             _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-
-            if (timeSinceLastPipe >= timeUntilNextPipe)
+            if (!_bird._isDead)
             {
-                pipeManager.SpawnPipe();
-                timeSinceLastPipe = 0;
+                if (timeSinceLastPipe >= timeUntilNextPipe)
+                {
+                    pipeManager.SpawnPipe();
+                    timeSinceLastPipe = 0;
+                }
             }
+            
 
 
 
 
             timeSinceLastPipe += deltaTime;
-            pipeManager.Update(deltaTime);
+            pipeManager.Update(deltaTime, _bird);
             base.Update(gameTime);
         }
 
@@ -99,6 +108,8 @@ namespace flappyBird
             pipeManager.Draw(_spriteBatch);
             scoreManager.Draw(_spriteBatch);
             _bird.Draw(_spriteBatch);
+            
+            //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
             base.Draw(gameTime);
         }
