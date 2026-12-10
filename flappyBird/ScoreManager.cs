@@ -11,7 +11,7 @@ internal class ScoreManager
 {
     public int _score;
     public int _highest;
-    private SpriteFont _font;
+    public SpriteFont _font;
     public Vector2 _position;
 
     public ScoreManager(Vector2 position, ContentManager contentManager)

@@ -22,7 +22,7 @@ namespace flappyBird
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
         private Background background;
-        float timeSincePaused = 0;
+        private KeyboardState previousKeyPress;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -65,35 +65,30 @@ namespace flappyBird
 
         protected override void Update(GameTime gameTime)
         {
-
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            if (Keyboard.GetState().IsKeyDown(Keys.Escape))
-            {
-                
-                stateManager.gameState = GameState.Paused;
-            }
-               
 
-            // Game State
+            KeyboardState keyboardState = Keyboard.GetState();
+
+            if (keyboardState.IsKeyDown(Keys.Escape) &&
+                _previousKeyboardState.IsKeyUp(Keys.Escape))
+            {
+                if (stateManager.gameState == GameState.Game)
+                {
+                    stateManager.gameState = GameState.Paused;
+                }
+                else if (stateManager.gameState == GameState.Paused)
+                {
+                    stateManager.gameState = GameState.Game;
+                }
+            }
+
+            _previousKeyboardState = keyboardState;
 
             if (stateManager.gameState == GameState.Game)
             {
                 stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager);
-                
             }
 
-            // Pause State
-            if (stateManager.gameState == GameState.Paused)
-            {
-                timeSincePaused += deltaTime;
-                if (Keyboard.GetState().IsKeyDown(Keys.Escape) && timeSincePaused >= 1)
-                {
-                    stateManager.gameState = GameState.Game;
-                    timeSincePaused = 0;
-                }
-            }
-
-            
             base.Update(gameTime);
         }
 
@@ -112,7 +107,7 @@ namespace flappyBird
             if (stateManager.gameState == GameState.Paused)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
-                stateManager.DrawPause(_spriteBatch, _pixel);
+                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics);
             }
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();

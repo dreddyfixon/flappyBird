@@ -1,12 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace flappyBird
 {
@@ -70,9 +64,19 @@ namespace flappyBird
         }
 
 
-        public void DrawPause(SpriteBatch _spriteBach, Texture2D pixel)
+        public void DrawPause(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
         {
+            int width = (int)(graphics.PreferredBackBufferWidth * 0.5);
+            int height = (int)(graphics.PreferredBackBufferHeight * 0.7);
+            Rectangle square = new Rectangle((graphics.PreferredBackBufferWidth / 2) - (width / 2), (graphics.PreferredBackBufferHeight / 2) - (height / 2), width, height);
+            batch.Draw(pixel, square, Color.LightGray);
+            Vector2 textSize = font.MeasureString("Paused");
+            Vector2 textPosition = new Vector2(
+                square.Center.X - textSize.X / 2,
+                square.Center.Y - textSize.Y / 2
+                );
 
+            batch.DrawString(font, "Paused", textPosition, Color.Black);
         }
     }
 
