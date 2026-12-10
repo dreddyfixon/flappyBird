@@ -16,7 +16,6 @@ namespace flappyBird
         PipeManager pipeManager;
         Sound sound;
         SoundManager soundManager;
-        float timeUntilNextPipe = 6;
         float timeUntilNextPipe = 2;
         float timeSinceLastPipe = 0;
         private ScoreManager scoreManager;
