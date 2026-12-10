@@ -33,6 +33,8 @@ namespace flappyBird
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+
+            stateManager = new StateManager(GameState.Game);
             base.Initialize();
         }
         protected override void LoadContent()
@@ -50,7 +52,6 @@ namespace flappyBird
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
 
-            stateManager = new StateManager(GameState.Game);
             pipeManager.SpawnPipe();
             // TODO: use this.Content to load your game content here
         }
@@ -65,9 +66,7 @@ namespace flappyBird
 
             if (stateManager.gameState == GameState.Game)
             {
-                stateManager.RunGame(deltaTime, background, _previousKeyboardState, _bird, gameTime, 
-                    timeSinceLastPipe,
-                    timeUntilNextPipe, pipeManager);
+                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager);
                 
             }
 
@@ -81,11 +80,13 @@ namespace flappyBird
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            background.Draw(_spriteBatch);
-            pipeManager.Draw(_spriteBatch);
-            scoreManager.Draw(_spriteBatch);
-            _bird.Draw(_spriteBatch);
             
+            if (stateManager.gameState == GameState.Game)
+            {
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+            }
+
+
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
             base.Draw(gameTime);

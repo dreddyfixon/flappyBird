@@ -1,10 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace flappyBird
 {
@@ -20,15 +22,20 @@ namespace flappyBird
     internal class StateManager
     {
         public GameState gameState;
+        KeyboardState _previousKeyboardState = Keyboard.GetState();
+        float timeSinceLastPipe = 0;
+
 
         public StateManager(GameState state)
         {
             gameState = state;
         }
 
-        public static void RunGame(float deltaTime, Background background, KeyboardState _previousKeyboardState,
-            Bird _bird, GameTime gameTime, float timeSinceLastPipe, float timeUntilNextPipe, PipeManager pipeManager)
+        public void RunGame(float deltaTime, Background background,
+            Bird _bird, GameTime gameTime, PipeManager pipeManager)
         {
+            float timeUntilNextPipe = 2;
+
             background.Update(deltaTime);
 
             // TODO: Add your update logic here
@@ -39,7 +46,7 @@ namespace flappyBird
             }
             _previousKeyboardState = keyboardState;
 
-            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+            
             if (!_bird._isDead)
             {
                 if (timeSinceLastPipe >= timeUntilNextPipe)
@@ -48,13 +55,18 @@ namespace flappyBird
                     timeSinceLastPipe = 0;
                 }
             }
-
-
-
-
-
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);
+            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+        }
+
+        public void DrawGame(SpriteBatch _spriteBatch,
+            Background background, PipeManager pipeManager, ScoreManager scoreManager, Bird _bird)
+        {
+            background.Draw(_spriteBatch);
+            pipeManager.Draw(_spriteBatch);
+            scoreManager.Draw(_spriteBatch);
+            _bird.Draw(_spriteBatch);
         }
     }
 
