@@ -22,7 +22,7 @@ namespace flappyBird
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
         private Background background;
-
+        float timeSincePaused = 0;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -65,9 +65,14 @@ namespace flappyBird
 
         protected override void Update(GameTime gameTime)
         {
+
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
+            if (Keyboard.GetState().IsKeyDown(Keys.Escape))
+            {
+                
+                stateManager.gameState = GameState.Paused;
+            }
+               
 
             // Game State
 
@@ -75,6 +80,17 @@ namespace flappyBird
             {
                 stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager);
                 
+            }
+
+
+            if (stateManager.gameState == GameState.Paused)
+            {
+                timeSincePaused += deltaTime;
+                if (Keyboard.GetState().IsKeyDown(Keys.Escape) && timeSincePaused >= 1)
+                {
+                    stateManager.gameState = GameState.Game;
+                    timeSincePaused = 0;
+                }
             }
 
             
@@ -88,7 +104,7 @@ namespace flappyBird
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             
-            if (stateManager.gameState == GameState.Game)
+            if (stateManager.gameState == GameState.Game || stateManager.gameState == GameState.Paused)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
             }
