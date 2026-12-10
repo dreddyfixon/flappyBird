@@ -6,6 +6,7 @@ namespace flappyBird
 {
     public class Game1 : Game
     {
+        StateManager stateManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Bird _bird;
@@ -32,7 +33,6 @@ namespace flappyBird
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-
             base.Initialize();
         }
         protected override void LoadContent()
@@ -50,6 +50,7 @@ namespace flappyBird
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
 
+            stateManager = new StateManager(GameState.Game);
             pipeManager.SpawnPipe();
             // TODO: use this.Content to load your game content here
         }
@@ -60,32 +61,17 @@ namespace flappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            background.Update(deltaTime);
-            
-            // TODO: Add your update logic here
-            KeyboardState keyboardState = Keyboard.GetState();
-            if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
+            // Game State
+
+            if (stateManager.gameState == GameState.Game)
             {
-                _bird.Flap();
+                stateManager.RunGame(deltaTime, background, _previousKeyboardState, _bird, gameTime, 
+                    timeSinceLastPipe,
+                    timeUntilNextPipe, pipeManager);
+                
             }
-            _previousKeyboardState = keyboardState;
 
-            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-            if (!_bird._isDead)
-            {
-                if (timeSinceLastPipe >= timeUntilNextPipe)
-                {
-                    pipeManager.SpawnPipe();
-                    timeSinceLastPipe = 0;
-                }
-            }
             
-
-
-
-
-            timeSinceLastPipe += deltaTime;
-            pipeManager.Update(deltaTime, _bird);
             base.Update(gameTime);
         }
 
