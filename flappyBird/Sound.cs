@@ -17,14 +17,20 @@ public class Sound
         
     }
     
-    public void PlaySound(string soundName)
+    public void PlaySound(string soundName, bool isDead)
     {
         if (!(soundManager._soundEffects.ContainsKey(soundName)))
         {
             Console.WriteLine($"Sound not found: {soundName}");
         }
         SoundEffect sound = soundManager._soundEffects[soundName];
-        sound.Play();
+        
+        // this is to stop the sound from playing when the bird is dead except sound effect for death (David)
+        if (!(isDead) || soundName == "death")
+        {
+            sound.Play();
+        }
+        return;
 
     }
 }

@@ -67,14 +67,14 @@ namespace flappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            background.Update(deltaTime);
+            background.Update(deltaTime, _bird._isDead);
             
             // TODO: Add your update logic here
             KeyboardState keyboardState = Keyboard.GetState();
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _bird.Flap();
-                sound.PlaySound("flapping"); // tested the flapping sound effect when space is pressed (David)
+                sound.PlaySound("flapping", _bird._isDead); // tested the flapping sound effect when space is pressed (David)
             }
             _previousKeyboardState = keyboardState;
 
@@ -87,11 +87,9 @@ namespace flappyBird
                     timeSinceLastPipe = 0;
                 }
             }
-            
 
-
-
-
+            // stop background from moving when bird is dead (David)
+        
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);
             base.Update(gameTime);

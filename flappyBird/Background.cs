@@ -34,12 +34,22 @@ internal class Background
         _bushes = Bushes;
     }
 
-    public void Update(float dt )
+    public void Update(float dt, bool isDead)
     {
-        _skyX -=  Settings.ScrollSpeed * SkyFactor *  dt;
-        _bushesX -= Settings.ScrollSpeed * BushesFactor *  dt;
-        _cloudsX -= Settings.ScrollSpeed * CloudsFactor *  dt;
-        _hillsX -= Settings.ScrollSpeed * HillsFactor *  dt;
+        if (!isDead)
+        {
+            _skyX -= Settings.ScrollSpeed * SkyFactor * dt;
+            _bushesX -= Settings.ScrollSpeed * BushesFactor * dt;
+            _cloudsX -= Settings.ScrollSpeed * CloudsFactor * dt;
+            _hillsX -= Settings.ScrollSpeed * HillsFactor * dt;
+        }
+        else
+        {
+            _skyX -= 0;
+            _bushesX -= 0;
+            _cloudsX -= 0;
+            _hillsX -= 0;
+        }
     }
 
     public void LoadContent(ContentManager content)
