@@ -37,6 +37,14 @@ namespace flappyBird
         {
             pipeSpawning = false;
         }
+        public void RenderHitbox(SpriteBatch _batch, Texture2D texture)
+        {
+            foreach (Pipe pipe in pipes)
+            {
+                _batch.Draw(texture, pipe.boundsTop, Color.Red);
+                _batch.Draw(texture, pipe.boundsBottom, Color.Red);
+            }
+        }
 
         public void SpawnPipe()
         {
@@ -47,11 +55,18 @@ namespace flappyBird
             pipes.Add(pipe);
         }
 
-        public void Update(float deltaTime)
+        public void Update(float deltaTime, Bird bird)
         {
             foreach (Pipe pipe in pipes)
             {
                 pipe.Update(deltaTime);
+            }
+            if (bird._isDead)
+            {
+                foreach (Pipe pipe in pipes)
+                {
+                    pipe.speed = 0;
+                }
             }
         }
 
@@ -61,6 +76,22 @@ namespace flappyBird
             {
                 pipe.Draw(batch);
             }
+        }
+
+        public bool CheckCollision(Bird bird)
+        {
+            foreach (Pipe pipe in pipes)
+            {
+                if (pipe.boundsTop.Intersects(bird.Bounds))
+                {
+                    return true;
+                }
+                else if (pipe.boundsBottom.Intersects(bird.Bounds))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }

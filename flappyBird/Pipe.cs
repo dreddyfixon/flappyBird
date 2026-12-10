@@ -14,8 +14,10 @@ namespace flappyBird
         Texture2D texture;
         Rectangle headSource = new Rectangle(0, 0, 32, 32);
         Rectangle bodySource = new Rectangle(32, 0, 32, 32);
+        public Rectangle boundsTop;
+        public Rectangle boundsBottom;
         Vector2 position;
-        float speed;
+        public float speed;
         float gap; // Space between 
         int topHeight; // height of the top of the gap;
         SpriteEffects spriteEffect;
@@ -36,20 +38,28 @@ namespace flappyBird
         public void Update(float deltaTime)
         {
             position.X -= speed * deltaTime;
-
+            boundsTop = new Rectangle(
+                (int)position.X - 64,
+                0,
+                64,
+                topHeight-4);
+            boundsBottom = new Rectangle((int)position.X - 64, 
+                (int)topHeight + (int)gap + 4, 
+                64, 
+                _graphics.PreferredBackBufferHeight-((int)topHeight + (int)gap));
         }
 
         public void Draw(SpriteBatch batch)
         {
             // Draw top head
-            batch.Draw(texture, new Vector2(position.X, position.Y), headSource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, spriteEffect, 0f);
+            batch.Draw(texture, new Vector2(position.X, position.Y), headSource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, SpriteEffects.None, 0f);
 
             // Draw top body
             int bodysNeeded;
             bodysNeeded = (int)(topHeight / 32);
             for (int i = 0; i < bodysNeeded; i++)
             {
-                batch.Draw(texture, new Vector2(position.X, position.Y - (i * 32) - 64 ), bodySource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, spriteEffect, 0f);
+                batch.Draw(texture, new Vector2(position.X, position.Y - (i * 32) - 64 ), bodySource, Color.White, (float)(180 * (Math.PI / 180)), Vector2.Zero, 2f, SpriteEffects.None, 0f);
 
             }
 
@@ -64,6 +74,8 @@ namespace flappyBird
 
             }
         }
+
+        
 
     }
 }

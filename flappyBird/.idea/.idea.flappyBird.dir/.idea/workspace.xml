@@ -13,7 +13,9 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6b8667ac-a32f-4455-b6ab-a556424087a1" name="Changes" comment="" />
+    <list default="true" id="6b8667ac-a32f-4455-b6ab-a556424087a1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.flappyBird.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.flappyBird.dir/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,10 +41,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Background.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Game1.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/ScoreManager.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Settings.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/20c13654b789448f99311cc33ada8faa13ce00/5a/1d4ffa4a/GraphicsDeviceManager.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Background.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Game1.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/ScoreManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Settings.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Sound.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/SoundManager.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -51,61 +56,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0003292669628616" />
-      <entry key="S2" value="1.2037538941146493" />
-      <entry key="S5" value="1.8371333451285503" />
-      <entry key="S10" value="2.723657602995293" />
-      <entry key="S30" value="5.058948513638357" />
-      <entry key="S60" value="7.158625218844263" />
-      <entry key="M2" value="10.951689971809243" />
-      <entry key="M5" value="20.172165795180945" />
-      <entry key="M10" value="34.19738520910829" />
-      <entry key="M15" value="47.93190159406884" />
-      <entry key="M30" value="91.5744764628585" />
-      <entry key="H1" value="176.37167178964552" />
-      <entry key="H2" value="284.2016541661785" />
-      <entry key="H4" value="376.06194639392373" />
-      <entry key="D1" value="484.68623034862276" />
-      <entry key="W1" value="507.13389451709435" />
+      <entry key="MS100" value="1.2399685662779365" />
+      <entry key="MS500" value="2.058033986495862" />
+      <entry key="S2" value="5.017982754343063" />
+      <entry key="S5" value="8.123946627720631" />
+      <entry key="S10" value="10.102387480236604" />
+      <entry key="S30" value="12.692764229916557" />
+      <entry key="S60" value="16.04172864110904" />
+      <entry key="M2" value="23.175575426123228" />
+      <entry key="M5" value="46.81925008927686" />
+      <entry key="M10" value="79.7263501155764" />
+      <entry key="M15" value="105.11596953575757" />
+      <entry key="M30" value="164.33261413595147" />
+      <entry key="H1" value="260.24216259505056" />
+      <entry key="H2" value="384.9541025871826" />
+      <entry key="H4" value="497.118990706329" />
+      <entry key="D1" value="636.3089451577491" />
+      <entry key="W1" value="665.8805825162235" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.723752196191641E-140" />
-      <entry key="S2" value="1.4742521734194585E-35" />
-      <entry key="S5" value="1.1679619934950141E-14" />
-      <entry key="S10" value="1.0807229031972134E-7" />
-      <entry key="S30" value="0.00476326546575527" />
-      <entry key="S60" value="0.06902181795523704" />
-      <entry key="M2" value="0.26681390075688965" />
-      <entry key="M5" value="0.8399755861481136" />
-      <entry key="M10" value="1.9261345585122112" />
-      <entry key="M15" value="2.961595543898821" />
-      <entry key="M30" value="5.712724322544924" />
-      <entry key="H1" value="10.242344826655815" />
-      <entry key="H2" value="15.70483419446364" />
-      <entry key="H4" value="20.293852590180556" />
-      <entry key="D1" value="25.693994114648962" />
-      <entry key="W1" value="26.808152892764358" />
+      <entry key="MS100" value="3.4401747206434887E-188" />
+      <entry key="MS500" value="3.2160004440554753E-38" />
+      <entry key="S2" value="4.2348246750441854E-10" />
+      <entry key="S5" value="1.8020918377963075E-4" />
+      <entry key="S10" value="0.014790472224523964" />
+      <entry key="S30" value="0.3611374195549703" />
+      <entry key="S60" value="0.9299368632547748" />
+      <entry key="M2" value="1.6933661778409022" />
+      <entry key="M5" value="3.4976895595055586" />
+      <entry key="M10" value="6.200263017666545" />
+      <entry key="M15" value="8.415372848652659" />
+      <entry key="M30" value="13.229149901587988" />
+      <entry key="H1" value="19.551678175291308" />
+      <entry key="H2" value="26.71605875968104" />
+      <entry key="H4" value="32.813994830617496" />
+      <entry key="D1" value="40.183921641700586" />
+      <entry key="W1" value="41.73240316836092" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9726549474122855" />
-      <entry key="MS500" value="0.9947966351796551" />
-      <entry key="S2" value="1.2018939816424747" />
-      <entry key="S5" value="1.8346546706253637" />
-      <entry key="S10" value="2.715821201612802" />
-      <entry key="S30" value="5.050500134046171" />
-      <entry key="S60" value="7.212906070460471" />
-      <entry key="M2" value="11.201697735985585" />
-      <entry key="M5" value="20.991880770509567" />
-      <entry key="M10" value="36.096971217146034" />
-      <entry key="M15" value="50.864803798985946" />
-      <entry key="M30" value="97.25794407438023" />
-      <entry key="H1" value="186.5872389187084" />
-      <entry key="H2" value="299.8859727691263" />
-      <entry key="H4" value="396.3426049815351" />
-      <entry key="D1" value="510.37745723033686" />
-      <entry key="W1" value="533.9416354591278" />
+      <entry key="MS100" value="1.1538424592511543" />
+      <entry key="MS500" value="2.013538765756135" />
+      <entry key="S2" value="4.8191961263672445" />
+      <entry key="S5" value="7.842326635601141" />
+      <entry key="S10" value="9.882427736366129" />
+      <entry key="S30" value="12.907542607938408" />
+      <entry key="S60" value="16.85065717284044" />
+      <entry key="M2" value="24.768397197159523" />
+      <entry key="M5" value="50.232168067367176" />
+      <entry key="M10" value="85.85168428587568" />
+      <entry key="M15" value="113.46320388987127" />
+      <entry key="M30" value="177.5063420613216" />
+      <entry key="H1" value="279.75080524738155" />
+      <entry key="H2" value="411.6396959833092" />
+      <entry key="H4" value="529.913936859906" />
+      <entry key="D1" value="676.4889261451115" />
+      <entry key="W1" value="707.6123998145229" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -133,7 +138,7 @@
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;david&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;davidNew&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -210,7 +215,8 @@
     <MESSAGE value="Finished making the LoadHighScore() and SaveHighScore function in ScoreManager.cs" />
     <MESSAGE value="Added Sound" />
     <MESSAGE value="Added sound." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added sound." />
+    <MESSAGE value="added Sound class and sound manager :)" />
+    <option name="LAST_COMMIT_MESSAGE" value="added Sound class and sound manager :)" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
