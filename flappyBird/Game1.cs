@@ -14,6 +14,9 @@ namespace flappyBird
         private Texture2D _birdTexture;
         Texture2D pipeSpriteMap;
         PipeManager pipeManager;
+        Sound sound;
+        SoundManager soundManager;
+        float timeUntilNextPipe = 6;
         float timeUntilNextPipe = 2;
         float timeSinceLastPipe = 0;
         private ScoreManager scoreManager;
@@ -51,6 +54,11 @@ namespace flappyBird
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
 
             pipeManager.SpawnPipe();
+
+            soundManager = new SoundManager(); // initialised soud manager with content manager (David)
+            soundManager.LoadContent(this.Content); 
+            sound = new Sound(soundManager, this.Content);
+
             // TODO: use this.Content to load your game content here
         }
 
@@ -67,6 +75,7 @@ namespace flappyBird
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _bird.Flap();
+                sound.PlaySound("flapping"); // tested the flapping sound effect when space is pressed (David)
             }
             _previousKeyboardState = keyboardState;
 
