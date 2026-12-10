@@ -82,7 +82,7 @@ namespace flappyBird
                 
             }
 
-
+            // Pause State
             if (stateManager.gameState == GameState.Paused)
             {
                 timeSincePaused += deltaTime;
@@ -104,12 +104,16 @@ namespace flappyBird
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             
-            if (stateManager.gameState == GameState.Game || stateManager.gameState == GameState.Paused)
+            if (stateManager.gameState == GameState.Game)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
             }
 
-
+            if (stateManager.gameState == GameState.Paused)
+            {
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+                stateManager.DrawPause(_spriteBatch, _pixel);
+            }
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
             base.Draw(gameTime);

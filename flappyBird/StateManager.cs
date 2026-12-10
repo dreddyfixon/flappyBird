@@ -68,6 +68,12 @@ namespace flappyBird
             scoreManager.Draw(_spriteBatch);
             _bird.Draw(_spriteBatch);
         }
+
+
+        public void DrawPause(SpriteBatch _spriteBach, Texture2D pixel)
+        {
+
+        }
     }
 
     
