@@ -22,6 +22,8 @@ namespace flappyBird
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
         private Background background;
+        float gameOverTimer = 0;
+
         private KeyboardState previousKeyPress;
         public Game1()
         {
@@ -37,7 +39,6 @@ namespace flappyBird
             // TODO: Add your initialization logic here
 
             stateManager = new StateManager(GameState.Menu);
-
             base.Initialize();
         }
         protected override void LoadContent()
@@ -54,7 +55,7 @@ namespace flappyBird
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
-
+            
             pipeManager.SpawnPipe();
 
             soundManager = new SoundManager(); // initialised soud manager with content manager (David)
@@ -115,7 +116,7 @@ namespace flappyBird
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
@@ -132,7 +133,21 @@ namespace flappyBird
             }
             if (stateManager.gameState == GameState.GameOver)
             {
-                stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics);
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+
+
+                if (gameOverTimer >= 1.5f)
+                {
+                    stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics);
+
+                }
+                else
+                {
+                    _bird.Update(deltaTime);
+                    gameOverTimer += deltaTime;
+
+                }
+
             }
 
             if (stateManager.gameState == GameState.Paused)
