@@ -21,8 +21,12 @@ internal class Bird
     private const float Gravity = 1800f;
     private const float FlapSpeed = -480f;
     private const float IdleVelocityThreshold = 30f;
+    private const float FlapBounceDuration = 0.24f;
+    private const float DeathSplatDuration = 0.18f;
 
     private Animation _animation = Animation.Idle;
+    private float _flapBounceElapsed = FlapBounceDuration;
+    private float _deathElapsed;
     public bool _isDead;
 
     public Bird(Texture2D sheet, Vector2 position, PipeManager pipeMan)
@@ -38,18 +42,36 @@ internal class Bird
         if (!_isDead)
         {
             _velocityY = FlapSpeed;
-
+            _flapBounceElapsed = 0f;
         }
     }
 
     public void Die()
     {
+        if (_isDead)
+        {
+            return;
+        }
+
         _isDead = true;
+        _deathElapsed = 0f;
         _animation = Animation.Dead;
     }
 
     public void Update(float deltaTime)
     {
+        if (_isDead)
+        {
+            _deathElapsed += deltaTime;
+        }
+        else
+        {
+            if (_flapBounceElapsed < FlapBounceDuration)
+            {
+                _flapBounceElapsed += deltaTime;
+            }
+        }
+
         _position.Y += _velocityY * deltaTime;
         _velocityY += Gravity * deltaTime;
 
@@ -107,7 +129,24 @@ internal class Bird
             (int)_frameSize.X,
             (int)_frameSize.Y);
 
-        spriteBatch.Draw(_sheet, _position, source, Color.White, 0f,
-            _frameSize / 2f, 1f, SpriteEffects.None, 0f);
+        var scale = Vector2.One;
+        var position = _position;
+        if (_isDead)
+        {
+            var progress = MathHelper.Clamp(_deathElapsed / DeathSplatDuration, 0f, 1f);
+            var squash = MathHelper.SmoothStep(1f, 0.35f, progress);
+            var spread = MathHelper.SmoothStep(1f, 1.4f, progress);
+            scale = new Vector2(spread, squash);
+            position.Y += _frameSize.Y * (1f - squash) / 2f;
+        }
+        else if (_flapBounceElapsed < FlapBounceDuration)
+        {
+            var progress = _flapBounceElapsed / FlapBounceDuration;
+            var pulse = MathF.Sin(progress * MathF.PI * 2f);
+            scale = new Vector2(1f + 0.12f * pulse, 1f - 0.18f * pulse);
+        }
+
+        spriteBatch.Draw(_sheet, position, source, Color.White, 0f,
+            _frameSize / 2f, scale, SpriteEffects.None, 0f);
     }
 }
