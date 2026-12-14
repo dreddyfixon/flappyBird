@@ -6,6 +6,7 @@ namespace flappyBird
 {
     public class Game1 : Game
     {
+        StateManager stateManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Bird _bird;
@@ -21,7 +22,7 @@ namespace flappyBird
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
         private Background background;
-
+        private KeyboardState previousKeyPress;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -35,6 +36,7 @@ namespace flappyBird
         {
             // TODO: Add your initialization logic here
 
+            stateManager = new StateManager(GameState.Game);
             base.Initialize();
         }
         protected override void LoadContent()
@@ -64,8 +66,6 @@ namespace flappyBird
         protected override void Update(GameTime gameTime)
         {
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
 
             background.Update(deltaTime, _bird._isDead);
             
@@ -77,14 +77,18 @@ namespace flappyBird
                 sound.PlaySound("flapping", _bird._isDead); // tested the flapping sound effect when space is pressed (David)
             }
             _previousKeyboardState = keyboardState;
+            KeyboardState keyboardState = Keyboard.GetState();
 
-            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-            if (!_bird._isDead)
+            if (keyboardState.IsKeyDown(Keys.Escape) &&
+                _previousKeyboardState.IsKeyUp(Keys.Escape))
             {
-                if (timeSinceLastPipe >= timeUntilNextPipe)
+                if (stateManager.gameState == GameState.Game)
                 {
-                    pipeManager.SpawnPipe();
-                    timeSinceLastPipe = 0;
+                    stateManager.gameState = GameState.Paused;
+                }
+                else if (stateManager.gameState == GameState.Paused)
+                {
+                    stateManager.gameState = GameState.Game;
                 }
             }
 
@@ -92,6 +96,14 @@ namespace flappyBird
         
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);
+
+            _previousKeyboardState = keyboardState;
+
+            if (stateManager.gameState == GameState.Game)
+            {
+                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager);
+            }
+
             base.Update(gameTime);
         }
 
@@ -101,11 +113,17 @@ namespace flappyBird
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            background.Draw(_spriteBatch);
-            pipeManager.Draw(_spriteBatch);
-            scoreManager.Draw(_spriteBatch);
-            _bird.Draw(_spriteBatch);
             
+            if (stateManager.gameState == GameState.Game)
+            {
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+            }
+
+            if (stateManager.gameState == GameState.Paused)
+            {
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics);
+            }
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
             base.Draw(gameTime);
