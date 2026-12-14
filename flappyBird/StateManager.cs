@@ -26,17 +26,19 @@ namespace flappyBird
         }
 
         public void RunGame(float deltaTime, Background background,
-            Bird _bird, GameTime gameTime, PipeManager pipeManager)
+            Bird _bird, GameTime gameTime, PipeManager pipeManager, Sound sound)
         {
             float timeUntilNextPipe = 2;
 
-            background.Update(deltaTime);
+            background.Update(deltaTime, _bird._isDead);
 
             // TODO: Add your update logic here
             KeyboardState keyboardState = Keyboard.GetState();
             if (keyboardState.IsKeyDown(Keys.Space) && _previousKeyboardState.IsKeyUp(Keys.Space))
             {
                 _bird.Flap();
+                sound.PlaySound("flapping", _bird._isDead); // tested the flapping sound effect when space is pressed (David)
+
             }
             _previousKeyboardState = keyboardState;
 
@@ -49,6 +51,8 @@ namespace flappyBird
                     timeSinceLastPipe = 0;
                 }
             }
+
+            
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);
             _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
