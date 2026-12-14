@@ -36,7 +36,7 @@ namespace flappyBird
         {
             // TODO: Add your initialization logic here
 
-            stateManager = new StateManager(GameState.Game);
+            stateManager = new StateManager(GameState.Menu);
 
             base.Initialize();
         }
@@ -82,9 +82,20 @@ namespace flappyBird
                 }
             }
 
+
+            if (stateManager.gameState == GameState.Menu)
+            {
+                stateManager.RunStart(stateManager);
+                
+            }
+
             if (stateManager.gameState == GameState.Game)
             {
-                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound);
+                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound, scoreManager);
+                if (_bird._isDead)
+                {
+                    stateManager.gameState = GameState.GameOver;
+                }
             }
 
             if (stateManager.gameState == GameState.Paused)
@@ -92,6 +103,11 @@ namespace flappyBird
                 // 
             }
 
+
+            if (stateManager.gameState == GameState.GameOver)
+            {
+                // 
+            }
             _previousKeyboardState = keyboardState;
             base.Update(gameTime);
         }
@@ -102,10 +118,21 @@ namespace flappyBird
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            
+            stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+
+
+            if (stateManager.gameState == GameState.Menu)
+            {
+                stateManager.DrawStart(_spriteBatch, _pixel, scoreManager._font, _graphics);
+            }
+
             if (stateManager.gameState == GameState.Game)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+            }
+            if (stateManager.gameState == GameState.GameOver)
+            {
+                stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics);
             }
 
             if (stateManager.gameState == GameState.Paused)

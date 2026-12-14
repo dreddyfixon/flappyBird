@@ -26,7 +26,7 @@ namespace flappyBird
         }
 
         public void RunGame(float deltaTime, Background background,
-            Bird _bird, GameTime gameTime, PipeManager pipeManager, Sound sound)
+            Bird _bird, GameTime gameTime, PipeManager pipeManager, Sound sound, ScoreManager score)
         {
             float timeUntilNextPipe = 2;
 
@@ -48,15 +48,59 @@ namespace flappyBird
                 if (timeSinceLastPipe >= timeUntilNextPipe)
                 {
                     pipeManager.SpawnPipe();
+                    score.AddScore();
                     timeSinceLastPipe = 0;
                 }
             }
 
-            
+           
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);
             _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
         }
+
+        public void RunStart(StateManager stateManager)
+        {
+            if (Keyboard.GetState().IsKeyDown(Keys.Space))
+            {
+                stateManager.gameState = GameState.Game;
+            }
+        }
+
+
+
+        public void DrawStart(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
+        {
+            int width = (int)(graphics.PreferredBackBufferWidth * 0.5);
+            int height = (int)(graphics.PreferredBackBufferHeight * 0.7);
+            Rectangle square = new Rectangle((graphics.PreferredBackBufferWidth / 2) - (width / 2), (graphics.PreferredBackBufferHeight / 2) - (height / 2), width, height);
+            batch.Draw(pixel, square, Color.LightGray);
+            Vector2 textSize = font.MeasureString("Press SPACE to start");
+            Vector2 textPosition = new Vector2(
+                square.Center.X - textSize.X / 2,
+                square.Center.Y - textSize.Y / 2
+                );
+
+            batch.DrawString(font, "Press SPACE to start", textPosition, Color.Black);
+        }
+
+
+        public void DrawGameOver(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
+        {
+            int width = (int)(graphics.PreferredBackBufferWidth * 0.5);
+            int height = (int)(graphics.PreferredBackBufferHeight * 0.7);
+            Rectangle square = new Rectangle((graphics.PreferredBackBufferWidth / 2) - (width / 2), (graphics.PreferredBackBufferHeight / 2) - (height / 2), width, height);
+            batch.Draw(pixel, square, Color.LightGray);
+            Vector2 textSize = font.MeasureString("GAME OVER");
+            Vector2 textPosition = new Vector2(
+                square.Center.X - textSize.X / 2,
+                square.Center.Y - textSize.Y / 2
+                );
+
+            batch.DrawString(font, "GAME OVER", textPosition, Color.Black);
+        }
+
+
 
         public void DrawGame(SpriteBatch _spriteBatch,
             Background background, PipeManager pipeManager, ScoreManager scoreManager, Bird _bird)
