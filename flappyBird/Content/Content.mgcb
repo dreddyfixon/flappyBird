@@ -26,19 +26,6 @@
 /processorParam:Version=3.8.5.1
 /build:bird.png
 
-#begin bird.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:bird.png
-
 #begin bushes.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -118,6 +105,19 @@
 /processorParam:Version=3.8.5.1
 /build:hillscopy.png
 
+#begin pause.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:pause.png
+
 #begin pipeSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -130,6 +130,27 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:pipeSheet.png
+
+#begin PressStart2P-Regular.ttf
+/importer:FontImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.1
+/build:PressStart2P-Regular.ttf
+
+#begin resume.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:resume.png
 
 #begin sky.png
 /importer:TextureImporter

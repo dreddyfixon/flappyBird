@@ -59,6 +59,7 @@ namespace flappyBird
             
             pipeManager.SpawnPipe();
 
+
             soundManager = new SoundManager(); // initialised soud manager with content manager (David)
             soundManager.LoadContent(this.Content); 
             sound = new Sound(soundManager, this.Content);
@@ -93,7 +94,7 @@ namespace flappyBird
 
             if (stateManager.gameState == GameState.Game)
             {
-                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound, scoreManager);
+                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound, scoreManager, _graphics);
                 if (_bird._isDead)
                 {
                     stateManager.gameState = GameState.GameOver;
@@ -162,7 +163,7 @@ namespace flappyBird
             if (stateManager.gameState == GameState.Paused)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
-                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics);
+                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics, Content, stateManager);
             }
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
