@@ -9,8 +9,8 @@ namespace flappyBird;
 
 public static class Settings
 {
-    public const int ScreenWidth = 920;
-    public const int ScreenHeight = 1080;
+    public const int ScreenWidth =400;
+    public const int ScreenHeight = 600;
     public const int GroundHeight = 100;
     public const float ScrollSpeed = 100;
 }
