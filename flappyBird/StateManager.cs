@@ -17,7 +17,7 @@ namespace flappyBird
     {
         public GameState gameState;
         KeyboardState _previousKeyboardState = Keyboard.GetState();
-        float timeSinceLastPipe = 0;
+        public float timeSinceLastPipe = 0;
 
 
         public StateManager(GameState state)
@@ -67,7 +67,11 @@ namespace flappyBird
             }
         }
 
-
+        public void Restart(StateManager stateManager, Bird bird, PipeManager pipeManager)
+        {
+            bird.Reset();
+            pipeManager.Reset();
+        }
 
         public void DrawStart(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
         {
@@ -98,6 +102,15 @@ namespace flappyBird
                 );
 
             batch.DrawString(font, "GAME OVER", textPosition, Color.Black);
+
+            
+            textSize = font.MeasureString("Press SPACE to restart");
+            textPosition = new Vector2(
+                square.Center.X - textSize.X / 2,
+                square.Center.Y - textSize.Y / 2 + 30
+                );
+
+            batch.DrawString(font, "Press SPACE to restart", textPosition, Color.Black);
         }
 
 

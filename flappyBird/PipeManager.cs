@@ -60,14 +60,26 @@ namespace flappyBird
             foreach (Pipe pipe in pipes)
             {
                 pipe.Update(deltaTime);
+                
             }
-            if (bird._isDead)
-            {
-                foreach (Pipe pipe in pipes)
-                {
-                    pipe.speed = 0;
-                }
-            }
+         
+            //for (int i = 0; i <= pipes.Count; i++)
+            //{
+            //    if (pipes.e)
+            //    {
+            //        if (pipes[i].position.X <= 0)
+            //        {
+            //            pipes.RemoveAt(i);
+            //        }
+            //    }
+                
+            //}
+        }
+
+        public void Reset()
+        {
+            pipes = new List<Pipe>();
+
         }
 
         public void Draw(SpriteBatch batch)

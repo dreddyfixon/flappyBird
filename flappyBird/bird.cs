@@ -28,9 +28,11 @@ internal class Bird
     private float _flapBounceElapsed = FlapBounceDuration;
     private float _deathElapsed;
     public bool _isDead;
+    Vector2 startPos;
 
     public Bird(Texture2D sheet, Vector2 position, PipeManager pipeMan)
     {
+        startPos = position;
         _sheet = sheet;
         _frameSize = new Vector2(sheet.Width / 2, sheet.Height / 2);
         _position = position;
@@ -112,6 +114,12 @@ internal class Bird
                 (int)_frameSize.X,
                 (int)_frameSize.Y);
         }
+    }
+
+    public void Reset()
+    {
+        _position = startPos;
+        _isDead = false;
     }
 
     public void Draw(SpriteBatch spriteBatch)

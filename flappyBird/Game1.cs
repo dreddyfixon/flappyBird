@@ -23,6 +23,7 @@ namespace flappyBird
         private Vector2 scorePosition;
         private Background background;
         float gameOverTimer = 0;
+        
 
         private KeyboardState previousKeyPress;
         public Game1()
@@ -48,7 +49,7 @@ namespace flappyBird
             _pixel.SetData(new[] { Color.White });
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
-            scoreManager = new ScoreManager(scorePosition, Content);
+            scoreManager = new ScoreManager(scorePosition, Content, _graphics);
             background = new Background();
             background.LoadContent(Content);
             _birdTexture = Content.Load<Texture2D>("bird");
@@ -107,7 +108,15 @@ namespace flappyBird
 
             if (stateManager.gameState == GameState.GameOver)
             {
-                // 
+                if (keyboardState.IsKeyDown(Keys.Space) && gameOverTimer >= 1.5f)
+                {
+                    gameOverTimer = 0;
+                    stateManager.Restart(stateManager, _bird, pipeManager);
+                    stateManager.gameState = GameState.Game;
+                    scoreManager.ResetScore();
+                    pipeManager.SpawnPipe();
+                    stateManager.timeSinceLastPipe = 0;
+                }
             }
             _previousKeyboardState = keyboardState;
             base.Update(gameTime);
