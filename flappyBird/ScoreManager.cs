@@ -52,7 +52,7 @@ internal class ScoreManager
         return _score;
     }
     
-    public void AddScore()
+    public void AddScore(PipeManager pipeManager)
     {
         _highest = int.Parse(File.ReadAllText("highScore"));
         _score++;
@@ -73,6 +73,11 @@ internal class ScoreManager
             );
 
         File.WriteAllText("highScore", _highest.ToString());
+
+        if (_score > 0 && _score % 5 == 0)
+        {
+            pipeManager.speed *= 1.4f;
+        }
     }
     
     public void ResetScore()

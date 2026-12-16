@@ -14,7 +14,7 @@ namespace flappyBird
         Random rand = new Random();
         Texture2D texture;
         GraphicsDeviceManager _graphics;
-        float speed = 150f;
+        public float speed = 150f;
         int topHeight;
         float gap;
         float timeSinceLastPipe = 50;

@@ -51,7 +51,7 @@ namespace flappyBird
                 if (timeSinceLastPipe >= timeUntilNextPipe)
                 {
                     pipeManager.SpawnPipe();
-                    score.AddScore();
+                    score.AddScore(pipeManager);
                     timeSinceLastPipe = 0;
                 }
             }
@@ -62,6 +62,7 @@ namespace flappyBird
             _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
             if (_bird._position.Y >= graphics.PreferredBackBufferHeight || _bird._position.Y <= -50)
             {
+
                 _bird._isDead = true;
             }
         }

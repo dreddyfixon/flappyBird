@@ -112,6 +112,8 @@ namespace flappyBird
 
             if (stateManager.gameState == GameState.GameOver)
             {
+                pipeManager.speed = 150f;
+
                 if (keyboardState.IsKeyDown(Keys.Space) && gameOverTimer >= 1.5f)
                 {
                     gameOverTimer = 0;
