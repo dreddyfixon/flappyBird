@@ -85,9 +85,6 @@ namespace flappyBird
                 }
             }
             
-            
-            
-
 
             if (stateManager.gameState == GameState.Menu)
             {
@@ -101,6 +98,7 @@ namespace flappyBird
                 if (_bird._isDead)
                 {
                     stateManager.gameState = GameState.GameOver;
+                    sound.PlaySound("death", _bird._isDead);
                 }
             }
 

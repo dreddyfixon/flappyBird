@@ -58,7 +58,6 @@ namespace flappyBird
                     timeSinceLastPipe = 0;
                 }
             }
-
            
             timeSinceLastPipe += deltaTime;
             pipeManager.Update(deltaTime, _bird);

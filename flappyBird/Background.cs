@@ -66,17 +66,41 @@ internal class Background
 
     public void Reposition(int screenWidth)
 {
-    if (_skyX <= -_sky.Width) _skyX = _sky1X + _sky.Width;
-    if (_sky1X <= -_sky.Width) _sky1X = _skyX + _sky.Width;
+    if (_skyX <= -_sky.Width)
+    {
+        _skyX = _sky1X + _sky.Width;
+    }
+    if (_sky1X <= -_sky.Width)
+    {
+        _sky1X = _skyX + _sky.Width;
+    }
 
-    if (_hillsX <= -_hills.Width) _hillsX = _hills1X + _hills.Width;
-    if (_hills1X <= -_hills.Width) _hills1X = _hillsX + _hills.Width;
+    if (_hillsX <= -_hills.Width)
+    {
+        _hillsX = _hills1X + _hills.Width;
+    }
+    if (_hills1X <= -_hills.Width)
+    {
+        _hills1X = _hillsX + _hills.Width;
+    }
 
-    if (_cloudsX <= -_clouds.Width) _cloudsX = _clouds1X + _clouds.Width;
-    if (_clouds1X <= -_clouds.Width) _clouds1X = _cloudsX + _clouds.Width;
+    if (_cloudsX <= -_clouds.Width)
+    {
+        _cloudsX = _clouds1X + _clouds.Width;
+    }
+    if (_clouds1X <= -_clouds.Width)
+    {
+        _clouds1X = _cloudsX + _clouds.Width;
+    }
 
-    if (_bushesX <= -_bushes.Width) _bushesX = _bushes1X + _bushes.Width;
-    if (_bushes1X <= -_bushes.Width) _bushes1X = _bushesX + _bushes.Width;
+    if (_bushesX <= -_bushes.Width)
+    {
+        _bushesX = _bushes1X + _bushes.Width;
+    }
+    if (_bushes1X <= -_bushes.Width)
+    {
+        _bushes1X = _bushesX + _bushes.Width;
+    }
 }
 
     public void LoadContent(ContentManager content)
