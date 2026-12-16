@@ -54,7 +54,7 @@ namespace flappyBird
                 if (timeSinceLastPipe >= timeUntilNextPipe)
                 {
                     pipeManager.SpawnPipe();
-                    score.AddScore();
+                    score.AddScore(pipeManager);
                     timeSinceLastPipe = 0;
                 }
             }
@@ -99,7 +99,7 @@ namespace flappyBird
         }
 
 
-        public void DrawGameOver(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
+        public void DrawGameOver(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics,PipeManager pipeManager)
         {
             int width = (int)(graphics.PreferredBackBufferWidth * 0.5);
             int height = (int)(graphics.PreferredBackBufferHeight * 0.7);
@@ -112,7 +112,8 @@ namespace flappyBird
                 );
 
             batch.DrawString(font, "GAME OVER", textPosition, Color.Black);
-
+            
+            pipeManager.speed = 150f;
             
             textSize = font.MeasureString("Press SPACE to restart");
             textPosition = new Vector2(

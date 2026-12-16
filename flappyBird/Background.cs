@@ -103,11 +103,11 @@ internal class Background
     {
         spriteBatch.Draw(_sky, new Rectangle((int)_skyX, 0, _sky.Width, _sky.Height), Color.White);
         spriteBatch.Draw(_hills, new Rectangle((int)_hillsX, 0, _hills.Width, _hills.Height), Color.White);
-        spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,0, _bushes.Width, _bushes.Height), Color.White);
+        spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,100, _bushes.Width, _bushes.Height), Color.White);
         spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
         spriteBatch.Draw(_sky1, new Rectangle ((int)_sky1X,0, _sky.Width, _sky.Height ), Color.White);
         spriteBatch.Draw(_hills1, new Rectangle((int)_hills1X, 0, _hills.Width, _hills.Height), Color.White);
-        spriteBatch.Draw(_bushes1, new Rectangle((int)_bushes1X, 0, _bushes.Width, _bushes.Height), Color.White);
+        spriteBatch.Draw(_bushes1, new Rectangle((int)_bushes1X, 100, _bushes.Width, _bushes.Height), Color.White);
         spriteBatch.Draw(_clouds1, new Rectangle((int)_clouds1X, 0, _clouds.Width, _clouds.Height), Color.White);
 
     }
