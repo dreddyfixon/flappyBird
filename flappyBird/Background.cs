@@ -46,9 +46,6 @@ internal class Background
             _bushesX -= Settings.ScrollSpeed * BushesFactor * dt;
             _cloudsX -= Settings.ScrollSpeed * CloudsFactor * dt;
             _hillsX -= Settings.ScrollSpeed * HillsFactor * dt;
-            _sky1X -= Settings.ScrollSpeed * SkyFactor * dt;
-            _clouds1X -= Settings.ScrollSpeed * CloudsFactor * dt;
-            _hills1X -= Settings.ScrollSpeed * HillsFactor * dt;
             _bushes1X -= Settings.ScrollSpeed * BushesFactor * dt;
         }
         else

@@ -16,7 +16,7 @@ namespace flappyBird
         Rectangle bodySource = new Rectangle(32, 0, 32, 32);
         public Rectangle boundsTop;
         public Rectangle boundsBottom;
-        Vector2 position;
+        public Vector2 position;
         public float speed;
         float gap; // Space between 
         int topHeight; // height of the top of the gap;

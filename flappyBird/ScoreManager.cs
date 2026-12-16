@@ -1,24 +1,39 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using Microsoft.Xna.Framework.Content;
+using System.Text.Json;
 
 namespace flappyBird;
 
 internal class ScoreManager
 {
     public int _score;
+    GraphicsDeviceManager graphics;
     public int _highest;
     public SpriteFont _font;
-    public Vector2 _position;
+    Vector2 ScoreTextPosition;
+    Vector2 highestPos;
+    Vector2 HighScoreTextPosition;
 
-    public ScoreManager(Vector2 position, ContentManager contentManager)
+    public ScoreManager(Vector2 position, ContentManager contentManager, GraphicsDeviceManager graphics)
     {
-        this._position = position;
+        this.graphics = graphics;
         _score = 0;
+        _highest = 0;
         this._font = contentManager.Load<SpriteFont>("spriteFont");
+
+        Vector2 textSize = _font.MeasureString($"Score: {_score.ToString()}");
+        ScoreTextPosition = new Vector2(
+            (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
+            textSize.Y
+            );
+        textSize = _font.MeasureString($"High Score: {_highest.ToString()}");
+
+        HighScoreTextPosition = new Vector2(
+            (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
+            textSize.Y + 20
+            );
     }
 
     public int GetScore()
@@ -27,14 +42,32 @@ internal class ScoreManager
     }
     
     public void AddScore()
-    { _score++;}
+    { 
+        _score++;
+        if (_score >= _highest)
+        {
+            _highest = _score;
+        }
+        Vector2 textSize = _font.MeasureString($"Score: {_score.ToString()}");
+        ScoreTextPosition = new Vector2(
+            (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
+            textSize.Y
+            );
+        textSize = _font.MeasureString($"High Score: {_highest.ToString()}");
+
+        HighScoreTextPosition = new Vector2(
+            (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
+            textSize.Y + 20
+            );
+    }
     
     public void ResetScore()
     { _score = 0; }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.DrawString(_font, $"Score: {_score}", _position, Color.White);
+        spriteBatch.DrawString(_font, $"Score: {_score}", ScoreTextPosition, Color.Black);
+        spriteBatch.DrawString(_font, $"High Score: {_highest}", HighScoreTextPosition, Color.Black);
 
     }
 

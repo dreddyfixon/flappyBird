@@ -22,6 +22,9 @@ namespace flappyBird
         private ScoreManager scoreManager;
         private Vector2 scorePosition;
         private Background background;
+        float gameOverTimer = 0;
+        
+
         private KeyboardState previousKeyPress;
         public Game1()
         {
@@ -36,8 +39,7 @@ namespace flappyBird
         {
             // TODO: Add your initialization logic here
 
-            stateManager = new StateManager(GameState.Game);
-
+            stateManager = new StateManager(GameState.Menu);
             base.Initialize();
         }
         protected override void LoadContent()
@@ -47,15 +49,16 @@ namespace flappyBird
             _pixel.SetData(new[] { Color.White });
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             scorePosition = new Vector2(_graphics.PreferredBackBufferWidth / 2, 20);
-            scoreManager = new ScoreManager(scorePosition, Content);
+            scoreManager = new ScoreManager(scorePosition, Content, _graphics);
             background = new Background();
             background.LoadContent(Content);
             _birdTexture = Content.Load<Texture2D>("bird");
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
-
+            
             pipeManager.SpawnPipe();
+
 
             soundManager = new SoundManager(); // initialised soud manager with content manager (David)
             soundManager.LoadContent(this.Content); 
@@ -85,9 +88,20 @@ namespace flappyBird
             
             background.Reposition((int)_graphics.PreferredBackBufferWidth);
 
+
+            if (stateManager.gameState == GameState.Menu)
+            {
+                stateManager.RunStart(stateManager);
+                
+            }
+
             if (stateManager.gameState == GameState.Game)
             {
-                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound);
+                stateManager.RunGame(deltaTime, background, _bird, gameTime, pipeManager, sound, scoreManager, _graphics);
+                if (_bird._isDead)
+                {
+                    stateManager.gameState = GameState.GameOver;
+                }
             }
 
             if (stateManager.gameState == GameState.Paused)
@@ -95,6 +109,19 @@ namespace flappyBird
                 // 
             }
 
+
+            if (stateManager.gameState == GameState.GameOver)
+            {
+                if (keyboardState.IsKeyDown(Keys.Space) && gameOverTimer >= 1.5f)
+                {
+                    gameOverTimer = 0;
+                    stateManager.Restart(stateManager, _bird, pipeManager);
+                    stateManager.gameState = GameState.Game;
+                    scoreManager.ResetScore();
+                    pipeManager.SpawnPipe();
+                    stateManager.timeSinceLastPipe = 0;
+                }
+            }
             _previousKeyboardState = keyboardState;
             base.Update(gameTime);
         }
@@ -102,19 +129,44 @@ namespace flappyBird
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             // TODO: Add your drawing code here
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            
+            stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+
+
+            if (stateManager.gameState == GameState.Menu)
+            {
+                stateManager.DrawStart(_spriteBatch, _pixel, scoreManager._font, _graphics);
+            }
+
             if (stateManager.gameState == GameState.Game)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+            }
+            if (stateManager.gameState == GameState.GameOver)
+            {
+                stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
+
+
+                if (gameOverTimer >= 1.5f)
+                {
+                    stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics);
+
+                }
+                else
+                {
+                    _bird.Update(deltaTime);
+                    gameOverTimer += deltaTime;
+
+                }
+
             }
 
             if (stateManager.gameState == GameState.Paused)
             {
                 stateManager.DrawGame(_spriteBatch, background, pipeManager, scoreManager, _bird);
-                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics);
+                stateManager.DrawPause(_spriteBatch, _pixel, scoreManager._font, _graphics, Content, stateManager);
             }
             //pipeManager.RenderHitbox(_spriteBatch, _pixel);
             _spriteBatch.End();
