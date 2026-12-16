@@ -151,7 +151,7 @@ namespace flappyBird
 
                 if (gameOverTimer >= 1.5f)
                 {
-                    stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics);
+                    stateManager.DrawGameOver(_spriteBatch, _pixel, scoreManager._font, _graphics, pipeManager);
 
                 }
                 else

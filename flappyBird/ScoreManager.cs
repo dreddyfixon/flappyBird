@@ -41,7 +41,7 @@ internal class ScoreManager
         return _score;
     }
     
-    public void AddScore()
+    public void AddScore(PipeManager pipeManager)
     { 
         _score++;
         if (_score >= _highest)
@@ -59,6 +59,11 @@ internal class ScoreManager
             (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
             textSize.Y + 20
             );
+        
+        if (_score > 0 && _score % 5 == 0)
+        {
+            pipeManager.speed *= 1.2f;
+        }
     }
     
     public void ResetScore()
