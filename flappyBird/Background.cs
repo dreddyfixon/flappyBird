@@ -84,7 +84,7 @@ internal class Background
         _hills = content.Load<Texture2D>("hills");
         _bushes = content.Load<Texture2D>("bushes");
         _clouds =  content.Load<Texture2D>("clouds");
-        _sky1 = content.Load<Texture2D>("skycopy");
+        _sky1 = content.Load<Texture2D>("sky");
         _hills1 = content.Load<Texture2D>("hillscopy");
         _clouds1 = content.Load<Texture2D>("cloudscopy");
         _bushes1 = content.Load<Texture2D>("bushescopy");
