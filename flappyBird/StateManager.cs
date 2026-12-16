@@ -30,6 +30,9 @@ namespace flappyBird
         public void RunGame(float deltaTime, Background background,
             Bird _bird, GameTime gameTime, PipeManager pipeManager, Sound sound, ScoreManager score, GraphicsDeviceManager graphics)
         {
+            
+            background.Reposition(screenWidth: (int)graphics.PreferredBackBufferWidth);
+
             float timeUntilNextPipe = 2;
 
             background.Update(deltaTime, _bird._isDead);

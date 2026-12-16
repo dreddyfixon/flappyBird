@@ -86,7 +86,7 @@ namespace flappyBird
             }
             
             
-            background.Reposition((int)_graphics.PreferredBackBufferWidth);
+            
 
 
             if (stateManager.gameState == GameState.Menu)

@@ -18,7 +18,8 @@ internal class Background
     private Texture2D _clouds1;
     private Texture2D _bushes;
     private Texture2D _bushes1;
-    private float _skyX, _sky1X = Settings.ScreenWidth;
+    private float _skyX = 0;
+    private float _sky1X = Settings.ScreenWidth;
     private float _hillsX, _hills1X = Settings.ScreenWidth;
     private float _bushesX, _bushes1X = Settings.ScreenWidth;
     private float _cloudsX, _clouds1X = Settings.ScreenWidth;
@@ -43,8 +44,10 @@ internal class Background
         if (!isDead)
         {
             _skyX -= Settings.ScrollSpeed * SkyFactor * dt; 
+            _sky1X -= Settings.ScrollSpeed * SkyFactor * dt;
             _bushesX -= Settings.ScrollSpeed * BushesFactor * dt;
             _cloudsX -= Settings.ScrollSpeed * CloudsFactor * dt;
+            _clouds1X -= Settings.ScrollSpeed * CloudsFactor * dt;
             _hillsX -= Settings.ScrollSpeed * HillsFactor * dt;
             _bushes1X -= Settings.ScrollSpeed * BushesFactor * dt;
         }
@@ -84,10 +87,10 @@ internal class Background
         _hills = content.Load<Texture2D>("hills");
         _bushes = content.Load<Texture2D>("bushes");
         _clouds =  content.Load<Texture2D>("clouds");
-        _sky1 = content.Load<Texture2D>("skycopy");
-        _hills1 = content.Load<Texture2D>("hillscopy");
-        _clouds1 = content.Load<Texture2D>("cloudscopy");
-        _bushes1 = content.Load<Texture2D>("bushescopy");
+        _sky1 = content.Load<Texture2D>("sky");
+        _hills1 = content.Load<Texture2D>("hills");
+        _clouds1 = content.Load<Texture2D>("clouds");
+        _bushes1 = content.Load<Texture2D>("bushes");
 
         _sky1X = _sky.Width;
         _hills1X = _hills.Width;
