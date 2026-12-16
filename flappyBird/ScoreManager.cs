@@ -2,6 +2,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
+using System.IO;
 using System.Text.Json;
 
 namespace flappyBird;
@@ -18,9 +20,18 @@ internal class ScoreManager
 
     public ScoreManager(Vector2 position, ContentManager contentManager, GraphicsDeviceManager graphics)
     {
+        try
+        {
+            _highest = int.Parse(File.ReadAllText("highScore"));
+
+        }
+        catch
+        {
+            _highest = 0;
+
+        }
         this.graphics = graphics;
         _score = 0;
-        _highest = 0;
         this._font = contentManager.Load<SpriteFont>("spriteFont");
 
         Vector2 textSize = _font.MeasureString($"Score: {_score.ToString()}");
@@ -42,7 +53,8 @@ internal class ScoreManager
     }
     
     public void AddScore()
-    { 
+    {
+        _highest = int.Parse(File.ReadAllText("highScore"));
         _score++;
         if (_score >= _highest)
         {
@@ -59,6 +71,8 @@ internal class ScoreManager
             (graphics.PreferredBackBufferWidth / 2) - (textSize.X / 2),
             textSize.Y + 20
             );
+
+        File.WriteAllText("highScore", _highest.ToString());
     }
     
     public void ResetScore()
