@@ -16,7 +16,7 @@ internal class Bird
     private readonly Texture2D _sheet;
     PipeManager pipeManager;
     private readonly Vector2 _frameSize;
-    private Vector2 _position;
+    public Vector2 _position;
     private float _velocityY;
     private const float Gravity = 1800f;
     private const float FlapSpeed = -480f;
@@ -29,9 +29,11 @@ internal class Bird
     private readonly float _groundY;
     private bool _isLyingOnGround;
     public bool _isDead;
+    Vector2 startPos;
 
     public Bird(Texture2D sheet, Vector2 position, PipeManager pipeMan, float groundY)
     {
+        startPos = position;
         _sheet = sheet;
         _frameSize = new Vector2(sheet.Width / 2, sheet.Height / 2);
         _position = position;
@@ -126,6 +128,12 @@ internal class Bird
                 (int)_frameSize.X,
                 (int)_frameSize.Y);
         }
+    }
+
+    public void Reset()
+    {
+        _position = startPos;
+        _isDead = false;
     }
 
     public void Draw(SpriteBatch spriteBatch)
