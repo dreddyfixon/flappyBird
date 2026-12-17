@@ -16,10 +16,6 @@
     <list default="true" id="6b8667ac-a32f-4455-b6ab-a556424087a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.flappyBird.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.flappyBird.dir/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Background.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Background.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/pause.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/pause.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/pipeSheet.png" beforeDir="false" afterPath="$PROJECT_DIR$/Content/pipeSheet.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Game1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Game1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/StateManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/StateManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,61 +59,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.184020265258495E-16" />
-      <entry key="MS500" value="7.954179407424828E-4" />
-      <entry key="S2" value="0.17811361665233902" />
-      <entry key="S5" value="0.798354780736238" />
-      <entry key="S10" value="1.6635272974058601" />
-      <entry key="S30" value="3.062851551730935" />
-      <entry key="S60" value="3.970825126572318" />
-      <entry key="M2" value="5.9206485169749055" />
-      <entry key="M5" value="11.043764622287503" />
-      <entry key="M10" value="15.13582930867451" />
-      <entry key="M15" value="17.03423151139614" />
-      <entry key="M30" value="19.296773767857136" />
-      <entry key="H1" value="21.06793622518667" />
-      <entry key="H2" value="37.854316062286294" />
-      <entry key="H4" value="125.0132560676963" />
-      <entry key="D1" value="513.5290536925568" />
-      <entry key="W1" value="666.2309963103352" />
+      <entry key="MS100" value="1.000452435577095" />
+      <entry key="MS500" value="1.214344009158543" />
+      <entry key="S2" value="1.6804212013625546" />
+      <entry key="S5" value="1.8572571873158745" />
+      <entry key="S10" value="1.925881843064154" />
+      <entry key="S30" value="1.9746571112704367" />
+      <entry key="S60" value="1.9872472391809648" />
+      <entry key="M2" value="1.9936031598152029" />
+      <entry key="M5" value="1.9976228510024043" />
+      <entry key="M10" value="2.060919246912045" />
+      <entry key="M15" value="2.436184361472532" />
+      <entry key="M30" value="5.090464411858274" />
+      <entry key="H1" value="10.431610791471773" />
+      <entry key="H2" value="25.947669221207185" />
+      <entry key="H4" value="101.43304207427778" />
+      <entry key="D1" value="496.3040406052403" />
+      <entry key="W1" value="664.6093639936173" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000004418316182" />
-      <entry key="MS500" value="1.0535860022896357" />
-      <entry key="S2" value="1.4811304455465595" />
-      <entry key="S5" value="1.7462857273074857" />
-      <entry key="S10" value="1.8638783159752257" />
-      <entry key="S30" value="1.9546100197175367" />
-      <entry key="S60" value="2.029515653639545" />
-      <entry key="M2" value="2.287766223096393" />
-      <entry key="M5" value="2.908195436558664" />
-      <entry key="M10" value="3.3430025003230757" />
-      <entry key="M15" value="3.5323813196438687" />
-      <entry key="M30" value="3.749956217010355" />
-      <entry key="H1" value="3.9117999397062078" />
-      <entry key="H2" value="5.204477078324858" />
-      <entry key="H4" value="11.371289957337622" />
-      <entry key="D1" value="37.20119892532217" />
-      <entry key="W1" value="47.083878181219575" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="7.903287359327988E-287" />
+      <entry key="S10" value="1.2539025630435508E-143" />
+      <entry key="S30" value="3.6898513076853493E-48" />
+      <entry key="S60" value="2.788475144858529E-24" />
+      <entry key="M2" value="2.6816298417972752E-12" />
+      <entry key="M5" value="4.911548796030261E-5" />
+      <entry key="M10" value="0.013738336154765505" />
+      <entry key="M15" value="0.09062872514420911" />
+      <entry key="M30" value="0.6006553405858212" />
+      <entry key="H1" value="1.5655834025799915" />
+      <entry key="H2" value="3.292508361759361" />
+      <entry key="H4" value="9.044501330760387" />
+      <entry key="D1" value="35.808496410272014" />
+      <entry key="W1" value="46.827930265541035" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.374645868306945E-4" />
-      <entry key="MS500" value="0.19118953657420035" />
-      <entry key="S2" value="1.0357806434616594" />
-      <entry key="S5" value="2.1482056933110614" />
-      <entry key="S10" value="3.2746381330251184" />
-      <entry key="S30" value="4.908750324850737" />
-      <entry key="S60" value="5.9374243555980915" />
-      <entry key="M2" value="8.167830460996752" />
-      <entry key="M5" value="13.926666007558852" />
-      <entry key="M10" value="18.462799917463983" />
-      <entry key="M15" value="20.554915850984806" />
-      <entry key="M30" value="23.04029364689482" />
-      <entry key="H1" value="24.97627213169417" />
-      <entry key="H2" value="43.05572508851122" />
-      <entry key="H4" value="136.3796542080221" />
-      <entry key="D1" value="550.7270276773003" />
-      <entry key="W1" value="713.3142806498374" />
+      <entry key="MS100" value="0.9596921494626256" />
+      <entry key="MS500" value="1.2036967218965802" />
+      <entry key="S2" value="1.6764600050803093" />
+      <entry key="S5" value="1.8554755548867012" />
+      <entry key="S10" value="1.9249527656374943" />
+      <entry key="S30" value="1.9743383532041117" />
+      <entry key="S60" value="1.9870866900625048" />
+      <entry key="M2" value="1.993522589904941" />
+      <entry key="M5" value="1.9976392400926568" />
+      <entry key="M10" value="2.074575537212996" />
+      <entry key="M15" value="2.5265022054491166" />
+      <entry key="M30" value="5.690083411713749" />
+      <entry key="H1" value="11.99580512093723" />
+      <entry key="H2" value="29.238235293446888" />
+      <entry key="H4" value="110.47365187571847" />
+      <entry key="D1" value="532.1094326948257" />
+      <entry key="W1" value="711.436703629519" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -132,30 +128,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.flappyBird.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "davidNew",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.flappyBird.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;XThreadsFramesViewSplitterKey&quot;: &quot;0.4127764&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;davidNew&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="flappyBird" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -224,7 +221,8 @@
     <MESSAGE value="Added sound." />
     <MESSAGE value="added Sound class and sound manager :)" />
     <MESSAGE value="speed multiplier" />
-    <option name="LAST_COMMIT_MESSAGE" value="speed multiplier" />
+    <MESSAGE value="Nought" />
+    <option name="LAST_COMMIT_MESSAGE" value="Nought" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
