@@ -56,8 +56,6 @@ namespace flappyBird
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager, GraphicsDevice.Viewport.Height);
-
-            _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
             
             pipeManager.SpawnPipe();
 
@@ -103,6 +101,7 @@ namespace flappyBird
                 if (_bird._isDead)
                 {
                     stateManager.gameState = GameState.GameOver;
+                    sound.PlaySound("death", _bird._isDead);
                 }
             }
 
@@ -141,7 +140,7 @@ namespace flappyBird
 
             if (stateManager.gameState == GameState.Menu)
             {
-                stateManager.DrawStart(_spriteBatch, _pixel, scoreManager._font, _graphics);
+                stateManager.DrawStart(_spriteBatch, _pixel, scoreManager._font, _graphics, Content, stateManager);
             }
 
             if (stateManager.gameState == GameState.Game)

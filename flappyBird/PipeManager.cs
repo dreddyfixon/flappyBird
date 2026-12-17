@@ -55,25 +55,25 @@ namespace flappyBird
             pipes.Add(pipe);
         }
 
-        public void Update(float deltaTime, Bird bird)
+        public bool Update(float deltaTime, Bird bird)
         {
             foreach (Pipe pipe in pipes)
             {
                 pipe.Update(deltaTime);
                 
             }
-         
-            //for (int i = 0; i <= pipes.Count; i++)
-            //{
-            //    if (pipes.e)
-            //    {
-            //        if (pipes[i].position.X <= 0)
-            //        {
-            //            pipes.RemoveAt(i);
-            //        }
-            //    }
-                
-            //}
+
+            foreach (Pipe pipe in pipes)
+            {
+                if (bird._position.X >= pipe.position.X && pipe.hasPassed == false)
+                {
+                    pipe.hasPassed = true;
+                    return true;
+
+                }
+
+            }
+            return false;
         }
 
         public void Reset()

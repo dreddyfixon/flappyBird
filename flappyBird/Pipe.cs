@@ -22,6 +22,7 @@ namespace flappyBird
         int topHeight; // height of the top of the gap;
         SpriteEffects spriteEffect;
         float rotation;
+        public bool hasPassed = false;
         GraphicsDeviceManager _graphics;
         
         public Pipe(Texture2D spriteMap, float speed, GraphicsDeviceManager _graphics, int topHeight, float gap)

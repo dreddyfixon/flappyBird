@@ -51,14 +51,16 @@ namespace flappyBird
                 if (timeSinceLastPipe >= timeUntilNextPipe)
                 {
                     pipeManager.SpawnPipe();
-                    score.AddScore(pipeManager);
                     timeSinceLastPipe = 0;
                 }
             }
 
            
             timeSinceLastPipe += deltaTime;
-            pipeManager.Update(deltaTime, _bird);
+            if (pipeManager.Update(deltaTime, _bird))
+            {
+                score.AddScore(pipeManager);
+            }
             _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
             if (_bird._position.Y >= graphics.PreferredBackBufferHeight || _bird._position.Y <= -50)
             {
@@ -81,19 +83,15 @@ namespace flappyBird
             pipeManager.Reset();
         }
 
-        public void DrawStart(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics)
+        public void DrawStart(SpriteBatch batch, Texture2D pixel, SpriteFont font, GraphicsDeviceManager graphics, ContentManager content, StateManager stateManager)
         {
-            int width = (int)(graphics.PreferredBackBufferWidth * 0.5);
-            int height = (int)(graphics.PreferredBackBufferHeight * 0.7);
-            Rectangle square = new Rectangle((graphics.PreferredBackBufferWidth / 2) - (width / 2), (graphics.PreferredBackBufferHeight / 2) - (height / 2), width, height);
-            batch.Draw(pixel, square, Color.LightGray);
-            Vector2 textSize = font.MeasureString("Press SPACE to start");
-            Vector2 textPosition = new Vector2(
-                square.Center.X - textSize.X / 2,
-                square.Center.Y - textSize.Y / 2
-                );
+            Texture2D pauseBrick = content.Load<Texture2D>("pause");
 
-            batch.DrawString(font, "Press SPACE to start", textPosition, Color.Black);
+            batch.Draw(pauseBrick, new Rectangle(50, 100, graphics.PreferredBackBufferWidth - 100, graphics.PreferredBackBufferWidth - 100), Color.White);
+
+            
+            Vector2 textPosition = new Vector2(100, 200);
+            batch.DrawString(font, "Press SPACE\n to start", textPosition, Color.Black);
         }
 
 
