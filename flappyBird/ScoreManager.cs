@@ -23,12 +23,10 @@ internal class ScoreManager
         try
         {
             _highest = int.Parse(File.ReadAllText("highScore"));
-
         }
         catch
         {
             _highest = 0;
-
         }
         this.graphics = graphics;
         _score = 0;
@@ -54,7 +52,16 @@ internal class ScoreManager
     
     public void AddScore(PipeManager pipeManager)
     {
-        _highest = int.Parse(File.ReadAllText("highScore"));
+        try
+        {
+            _highest = int.Parse(File.ReadAllText("highScore"));
+        }
+        catch
+        {
+            _highest = 0;
+        }
+        
+        
         _score++;
         if (_score >= _highest)
         {

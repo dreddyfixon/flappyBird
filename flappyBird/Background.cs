@@ -46,11 +46,11 @@ internal class Background
             _skyX -= Settings.ScrollSpeed * SkyFactor * dt; 
             _sky1X -= Settings.ScrollSpeed * SkyFactor * dt;
             _bushesX -= Settings.ScrollSpeed * BushesFactor * dt;
+            _bushes1X -= Settings.ScrollSpeed * BushesFactor * dt;
             _cloudsX -= Settings.ScrollSpeed * CloudsFactor * dt;
             _clouds1X -= Settings.ScrollSpeed * CloudsFactor * dt;
             _hillsX -= Settings.ScrollSpeed * HillsFactor * dt;
             _hills1X -= Settings.ScrollSpeed * HillsFactor * dt;
-            _bushes1X -= Settings.ScrollSpeed * BushesFactor * dt;
         }
         else
         {
@@ -67,7 +67,10 @@ internal class Background
 
     public void Reposition(int screenWidth)
 {
-    if (_skyX <= -_sky.Width) _skyX = _sky1X + _sky.Width;
+    if (_skyX <= -_sky.Width)
+    {
+        _skyX = _sky1X + _sky.Width;
+    }
     if (_sky1X <= -_sky.Width) _sky1X = _skyX + _sky.Width;
 
     if (_hillsX <= -_hills.Width) _hillsX = _hills1X + _hills.Width;
@@ -105,10 +108,10 @@ internal class Background
         spriteBatch.Draw(_sky, new Rectangle((int)_skyX, 0, _sky.Width, _sky.Height), Color.White);
         spriteBatch.Draw(_sky1, new Rectangle((int)_sky1X, 0, _sky.Width, _sky.Height), Color.White);
         spriteBatch.Draw(_hills, new Rectangle((int)_hillsX, 0, _hills.Width, _hills.Height), Color.White);
-        spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,0, _bushes.Width, _bushes.Height), Color.White);
-        spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
         spriteBatch.Draw(_hills1, new Rectangle((int)_hills1X, 0, _hills.Width, _hills.Height), Color.White);
+        spriteBatch.Draw(_bushes, new Rectangle((int)_bushesX,0, _bushes.Width, _bushes.Height), Color.White);
         spriteBatch.Draw(_bushes1, new Rectangle((int)_bushes1X, 0, _bushes.Width, _bushes.Height), Color.White);
+        spriteBatch.Draw(_clouds, new Rectangle((int)_cloudsX, 0, _clouds.Width, _clouds.Height), Color.White);
         spriteBatch.Draw(_clouds1, new Rectangle((int)_clouds1X, 0, _clouds.Width, _clouds.Height), Color.White);
 
     }
