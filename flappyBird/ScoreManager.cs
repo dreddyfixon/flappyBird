@@ -83,7 +83,7 @@ internal class ScoreManager
 
         if (_score > 0 && _score % 5 == 0)
         {
-            pipeManager.speed *= 1.4f;
+            pipeManager.speed *= 1.2f;
         }
     }
     
