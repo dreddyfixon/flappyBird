@@ -55,6 +55,8 @@ namespace flappyBird
             _birdTexture = Content.Load<Texture2D>("bird");
             pipeSpriteMap = Content.Load<Texture2D>("pipeSheet");
             pipeManager = new PipeManager(_graphics, pipeSpriteMap);
+            _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager, GraphicsDevice.Viewport.Height);
+
             _bird = new Bird(_birdTexture, new Vector2(_graphics.PreferredBackBufferWidth / 2, GraphicsDevice.Viewport.Height / 2f), pipeManager);
             
             pipeManager.SpawnPipe();
